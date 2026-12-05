@@ -1,0 +1,40 @@
+package dk.blitzen.overvaagnav.di
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStore
+import dagger.Binds
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import dk.blitzen.overvaagnav.data.local.AppCompatLanguageRepository
+import dk.blitzen.overvaagnav.data.local.DeviceIdStore
+import dk.blitzen.overvaagnav.domain.repository.DeviceIdRepository
+import dk.blitzen.overvaagnav.domain.repository.LanguageRepository
+import javax.inject.Singleton
+
+private val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "overvaagnav")
+
+@Module
+@InstallIn(SingletonComponent::class)
+object AppModule {
+
+    @Provides
+    @Singleton
+    fun provideDataStore(@ApplicationContext context: Context): DataStore<Preferences> =
+        context.appDataStore
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+
+    @Binds
+    abstract fun bindDeviceIdRepository(impl: DeviceIdStore): DeviceIdRepository
+
+    @Binds
+    abstract fun bindLanguageRepository(impl: AppCompatLanguageRepository): LanguageRepository
+}

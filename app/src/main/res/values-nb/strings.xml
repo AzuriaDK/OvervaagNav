@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_back">Tilbake</string>
+    <string name="nav_settings">Innstillinger</string>
+
+    <string name="map_placeholder_title">Kartet kommer snart</string>
+    <string name="map_placeholder_body">Kart, live-posisjon og overvåkingspunkter kommer i trinn 1.4.</string>
+    <string name="privacy_note">Ingen konto. Ingen sporing. ID-en din blir på telefonen.</string>
+    <string name="device_id_label">Lokal enhets-ID</string>
+
+    <string name="settings_title">Innstillinger</string>
+    <string name="settings_language">Språk</string>
+    <string name="settings_language_system">Systemets språk</string>
+    <string name="settings_categories">Overvåkingskategorier</string>
+
+    <string name="category_anpr">Skiltgjenkjenning</string>
+    <string name="category_cctv">Vei-/fortauovervåking</string>
+    <string name="category_wifi_bt">Wi-Fi-/Bluetooth-sniffer</string>
+    <string name="category_biometric">Biometri / ansiktsgjenkjenning</string>
+    <string name="category_acoustic">Akustisk sensor / skuddetektor</string>
+
+    <string name="rule_show_only">Vis bare</string>
+    <string name="rule_alert">Varsle</string>
+    <string name="rule_avoid">Unngå</string>
+
+    <string name="status_pending">Venter</string>
+    <string name="status_verified">Bekreftet</string>
+    <string name="status_disputed">Omstridt</string>
+</resources>

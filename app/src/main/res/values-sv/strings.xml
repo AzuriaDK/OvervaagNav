@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_back">Tillbaka</string>
+    <string name="nav_settings">Inställningar</string>
+
+    <string name="map_placeholder_title">Kartan kommer snart</string>
+    <string name="map_placeholder_body">Karta, liveposition och övervakningspunkter kommer i steg 1.4.</string>
+    <string name="privacy_note">Inget konto. Ingen spårning. Ditt ID stannar på telefonen.</string>
+    <string name="device_id_label">Lokalt enhets-ID</string>
+
+    <string name="settings_title">Inställningar</string>
+    <string name="settings_language">Språk</string>
+    <string name="settings_language_system">Systemets språk</string>
+    <string name="settings_categories">Övervakningskategorier</string>
+
+    <string name="category_anpr">Registreringsskyltsläsare</string>
+    <string name="category_cctv">Gatu-/trottoarövervakning</string>
+    <string name="category_wifi_bt">Wi-Fi-/Bluetooth-sniffer</string>
+    <string name="category_biometric">Biometri / ansiktsigenkänning</string>
+    <string name="category_acoustic">Akustisk sensor / skottdetektor</string>
+
+    <string name="rule_show_only">Visa endast</string>
+    <string name="rule_alert">Varna</string>
+    <string name="rule_avoid">Undvik</string>
+
+    <string name="status_pending">Väntar</string>
+    <string name="status_verified">Bekräftad</string>
+    <string name="status_disputed">Ifrågasatt</string>
+</resources>
