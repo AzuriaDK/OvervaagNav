@@ -37,7 +37,7 @@ CI (GitHub Actions) kører tests, build og lint på hver PR og uploader debug-AP
 ## Fase 1 – status
 
 - [x] 1.1 Fundament: projekt, mørkt tema, 8 sprog med per-app-sprogvalg, Hilt, navigation, `device_uuid`
-- [ ] 1.2 Datalag: API-klient, repositories, fejlhåndtering
+- [x] 1.2 Datalag: API-klient, repositories, fejlhåndtering
 - [ ] 1.3 Onboarding og indstillinger
 - [ ] 1.4 Hovedkort (MapLibre)
 - [ ] 1.5 Nærhedsadvarsler

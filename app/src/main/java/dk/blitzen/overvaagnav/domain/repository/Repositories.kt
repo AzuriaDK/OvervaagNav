@@ -1,0 +1,64 @@
+package dk.blitzen.overvaagnav.domain.repository
+
+import dk.blitzen.overvaagnav.domain.model.AlertMode
+import dk.blitzen.overvaagnav.domain.model.AppResult
+import dk.blitzen.overvaagnav.domain.model.BoundingBox
+import dk.blitzen.overvaagnav.domain.model.Category
+import dk.blitzen.overvaagnav.domain.model.Favorite
+import dk.blitzen.overvaagnav.domain.model.LatLng
+import dk.blitzen.overvaagnav.domain.model.NewPointReport
+import dk.blitzen.overvaagnav.domain.model.RoutePlan
+import dk.blitzen.overvaagnav.domain.model.Rule
+import dk.blitzen.overvaagnav.domain.model.StatusFilter
+import dk.blitzen.overvaagnav.domain.model.SurveillancePoint
+import dk.blitzen.overvaagnav.domain.model.UserSettings
+import dk.blitzen.overvaagnav.domain.model.VoteType
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
+
+// Interfaces, som UI'et (og senere Android Auto) afhænger af. Implementationerne ligger i data/.
+
+interface PointsRepository {
+    suspend fun getPoints(
+        bounds: BoundingBox,
+        categories: Set<Category> = Category.entries.toSet(),
+        statusFilter: StatusFilter = StatusFilter.ALL,
+    ): AppResult<List<SurveillancePoint>>
+
+    suspend fun report(report: NewPointReport): AppResult<Unit>
+
+    /** Fejler med [dk.blitzen.overvaagnav.domain.model.AppError.Conflict], hvis enheden allerede har stemt. */
+    suspend fun vote(pointId: String, vote: VoteType): AppResult<Unit>
+
+    suspend fun getMyPoints(): AppResult<List<SurveillancePoint>>
+
+    suspend fun deleteMyPoint(pointId: String): AppResult<Unit>
+}
+
+interface RouteRepository {
+    suspend fun planRoute(
+        origin: LatLng,
+        destination: LatLng,
+        avoidCategories: Set<Category>,
+    ): AppResult<RoutePlan>
+}
+
+interface FavoritesRepository {
+    /** Senest kendte favoritter. Opdateres af [refresh], [add] og [delete]. */
+    val favorites: StateFlow<List<Favorite>>
+
+    suspend fun refresh(): AppResult<List<Favorite>>
+    suspend fun add(name: String, location: LatLng): AppResult<Unit>
+    suspend fun delete(favoriteId: String): AppResult<Unit>
+}
+
+interface SettingsRepository {
+    val settings: Flow<UserSettings>
+
+    suspend fun setOnboardingCompleted(completed: Boolean)
+    suspend fun setRule(category: Category, rule: Rule)
+    suspend fun setRules(rules: Map<Category, Rule>)
+    suspend fun setAlertDistanceMeters(meters: Int)
+    suspend fun setSoundEnabled(enabled: Boolean)
+    suspend fun setAlertMode(mode: AlertMode)
+}

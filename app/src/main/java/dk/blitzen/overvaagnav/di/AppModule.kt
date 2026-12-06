@@ -11,9 +11,17 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dk.blitzen.overvaagnav.data.local.AppCompatLanguageRepository
+import dk.blitzen.overvaagnav.data.local.DataStoreSettingsRepository
 import dk.blitzen.overvaagnav.data.local.DeviceIdStore
+import dk.blitzen.overvaagnav.data.repository.FavoritesRepositoryImpl
+import dk.blitzen.overvaagnav.data.repository.PointsRepositoryImpl
+import dk.blitzen.overvaagnav.data.repository.RouteRepositoryImpl
 import dk.blitzen.overvaagnav.domain.repository.DeviceIdRepository
+import dk.blitzen.overvaagnav.domain.repository.FavoritesRepository
 import dk.blitzen.overvaagnav.domain.repository.LanguageRepository
+import dk.blitzen.overvaagnav.domain.repository.PointsRepository
+import dk.blitzen.overvaagnav.domain.repository.RouteRepository
+import dk.blitzen.overvaagnav.domain.repository.SettingsRepository
 import javax.inject.Singleton
 
 private val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "overvaagnav")
@@ -37,4 +45,16 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindLanguageRepository(impl: AppCompatLanguageRepository): LanguageRepository
+
+    @Binds
+    abstract fun bindSettingsRepository(impl: DataStoreSettingsRepository): SettingsRepository
+
+    @Binds
+    abstract fun bindPointsRepository(impl: PointsRepositoryImpl): PointsRepository
+
+    @Binds
+    abstract fun bindRouteRepository(impl: RouteRepositoryImpl): RouteRepository
+
+    @Binds
+    abstract fun bindFavoritesRepository(impl: FavoritesRepositoryImpl): FavoritesRepository
 }
