@@ -3,8 +3,6 @@
     <string name="nav_back">Zurück</string>
     <string name="nav_settings">Einstellungen</string>
 
-    <string name="map_placeholder_title">Karte folgt in Kürze</string>
-    <string name="map_placeholder_body">Karte, Live-Position und Überwachungspunkte kommen in Schritt 1.4.</string>
     <string name="privacy_note">Kein Konto. Kein Tracking. Deine ID bleibt auf diesem Telefon.</string>
     <string name="device_id_label">Lokale Geräte-ID</string>
 
@@ -65,4 +63,33 @@
     <string name="settings_location">Standort</string>
     <string name="settings_about">Datenschutz</string>
     <string name="settings_rerun_onboarding">Einführung erneut anzeigen</string>
+
+    <!-- Kort (1.4) -->
+    <string name="map_report">Melden</string>
+    <string name="map_route">Route planen</string>
+    <string name="map_favorites">Favoriten</string>
+    <string name="map_center_me">Auf mich zentrieren</string>
+    <string name="map_loading_points">Überwachungspunkte werden geladen…</string>
+    <string name="map_points_error">Überwachungspunkte konnten nicht geladen werden</string>
+    <string name="map_retry">Erneut versuchen</string>
+    <string name="map_zoom_in">Hineinzoomen, um Überwachungspunkte zu sehen</string>
+    <string name="map_location_needed">Erlaube den Standortzugriff, um dich auf der Karte zu sehen</string>
+    <string name="map_waiting_for_location">Warte auf GPS-Position…</string>
+    <string name="map_coming_soon">Kommt in einer späteren Version</string>
+    <string name="point_ask">Ist die Technik noch da?</string>
+    <string name="point_verify">Bestätigen</string>
+    <string name="point_dispute">Nicht da</string>
+    <string name="point_reported">Gemeldet am %1$s</string>
+    <string name="point_direction">Richtung: %1$d°</string>
+    <string name="point_votes">%1$d bestätigt · %2$d nicht da</string>
+    <string name="point_own">Deine Meldung</string>
+    <string name="point_delete">Meine Meldung löschen</string>
+    <string name="point_photo">Foto der Technik</string>
+    <string name="point_vote_thanks">Danke! Deine Stimme wurde gezählt.</string>
+    <string name="point_already_voted">Du hast für diesen Punkt bereits abgestimmt.</string>
+    <string name="point_deleted">Deine Meldung wurde gelöscht.</string>
+    <string name="error_network">Keine Verbindung. Bitte erneut versuchen.</string>
+    <string name="error_forbidden">Der Server hat die Aktion abgelehnt.</string>
+    <string name="error_not_found">Der Punkt existiert nicht mehr.</string>
+    <string name="error_generic">Etwas ist schiefgelaufen. Bitte erneut versuchen.</string>
 </resources>

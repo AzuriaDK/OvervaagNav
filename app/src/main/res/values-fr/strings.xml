@@ -3,8 +3,6 @@
     <string name="nav_back">Retour</string>
     <string name="nav_settings">Paramètres</string>
 
-    <string name="map_placeholder_title">Carte bientôt disponible</string>
-    <string name="map_placeholder_body">La carte, la position en direct et les points de surveillance arrivent à l\'étape 1.4.</string>
     <string name="privacy_note">Aucun compte. Aucun pistage. Votre identifiant reste sur ce téléphone.</string>
     <string name="device_id_label">Identifiant local de l\'appareil</string>
 
@@ -65,4 +63,33 @@
     <string name="settings_location">Position</string>
     <string name="settings_about">Confidentialité</string>
     <string name="settings_rerun_onboarding">Revoir l\'introduction</string>
+
+    <!-- Kort (1.4) -->
+    <string name="map_report">Signaler</string>
+    <string name="map_route">Planifier un itinéraire</string>
+    <string name="map_favorites">Favoris</string>
+    <string name="map_center_me">Centrer sur moi</string>
+    <string name="map_loading_points">Chargement des points de surveillance…</string>
+    <string name="map_points_error">Impossible de charger les points de surveillance</string>
+    <string name="map_retry">Réessayer</string>
+    <string name="map_zoom_in">Zoomez pour voir les points de surveillance</string>
+    <string name="map_location_needed">Autorisez l\'accès à la position pour vous voir sur la carte</string>
+    <string name="map_waiting_for_location">En attente de la position GPS…</string>
+    <string name="map_coming_soon">Disponible dans une version ultérieure</string>
+    <string name="point_ask">L\'équipement est-il toujours là ?</string>
+    <string name="point_verify">Confirmer</string>
+    <string name="point_dispute">Absent</string>
+    <string name="point_reported">Signalé le %1$s</string>
+    <string name="point_direction">Direction : %1$d°</string>
+    <string name="point_votes">%1$d confirmé(s) · %2$d absent(s)</string>
+    <string name="point_own">Votre signalement</string>
+    <string name="point_delete">Supprimer mon signalement</string>
+    <string name="point_photo">Photo de l\'équipement</string>
+    <string name="point_vote_thanks">Merci ! Votre vote a été enregistré.</string>
+    <string name="point_already_voted">Vous avez déjà voté pour ce point.</string>
+    <string name="point_deleted">Votre signalement a été supprimé.</string>
+    <string name="error_network">Pas de connexion. Veuillez réessayer.</string>
+    <string name="error_forbidden">Le serveur a refusé l\'action.</string>
+    <string name="error_not_found">Le point n\'existe plus.</string>
+    <string name="error_generic">Une erreur s\'est produite. Veuillez réessayer.</string>
 </resources>

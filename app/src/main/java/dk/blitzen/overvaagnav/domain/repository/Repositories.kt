@@ -7,6 +7,7 @@ import dk.blitzen.overvaagnav.domain.model.BoundingBox
 import dk.blitzen.overvaagnav.domain.model.Category
 import dk.blitzen.overvaagnav.domain.model.Favorite
 import dk.blitzen.overvaagnav.domain.model.LatLng
+import dk.blitzen.overvaagnav.domain.model.LocationFix
 import dk.blitzen.overvaagnav.domain.model.MapRegion
 import dk.blitzen.overvaagnav.domain.model.NewPointReport
 import dk.blitzen.overvaagnav.domain.model.RoutePlan
@@ -64,6 +65,17 @@ interface FavoritesRepository {
     suspend fun refresh(): AppResult<List<Favorite>>
     suspend fun add(name: String, location: LatLng): AppResult<Unit>
     suspend fun delete(favoriteId: String): AppResult<Unit>
+}
+
+interface LocationRepository {
+    /** Om appen har mindst omtrentlig positionstilladelse lige nu. */
+    fun hasPermission(): Boolean
+
+    /**
+     * Løbende positioner, så længe flowet indsamles. Uden tilladelse afsluttes flowet straks uden
+     * værdier. Bruges af kortet nu og af nærhedsmotoren (trin 1.5) og Android Auto (Fase 2).
+     */
+    fun locationUpdates(intervalMillis: Long = 1_000): Flow<LocationFix>
 }
 
 interface SettingsRepository {
