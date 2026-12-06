@@ -58,7 +58,7 @@
     <string name="alert_mode_foreground">Nur wenn die App geöffnet ist</string>
     <string name="alert_mode_foreground_desc">Der Standort wird nur genutzt, solange die App auf dem Bildschirm ist.</string>
     <string name="alert_mode_background">Auch im Hintergrund</string>
-    <string name="alert_mode_background_desc">Warnt auch bei ausgeschaltetem Bildschirm. Zeigt eine dauerhafte Benachrichtigung und braucht ständigen Standortzugriff.</string>
+    <string name="alert_mode_background_desc">Warnt auch bei ausgeschaltetem Bildschirm oder in einer anderen App. Zeigt eine dauerhafte Benachrichtigung mit Stopp-Taste.</string>
     <string name="settings_map_region">Kartenbereich</string>
     <string name="settings_location">Standort</string>
     <string name="settings_about">Datenschutz</string>
@@ -92,4 +92,20 @@
     <string name="error_forbidden">Der Server hat die Aktion abgelehnt.</string>
     <string name="error_not_found">Der Punkt existiert nicht mehr.</string>
     <string name="error_generic">Etwas ist schiefgelaufen. Bitte erneut versuchen.</string>
+
+    <!-- Advarsler (1.5) -->
+    <string name="alert_speech">%1$s in %2$d Metern</string>
+    <string name="speech_anpr">Kennzeichenscanner</string>
+    <string name="speech_cctv">Überwachungskamera</string>
+    <string name="speech_wifi_bt">WLAN- und Bluetooth-Scanner</string>
+    <string name="speech_biometric">Gesichtserkennung</string>
+    <string name="speech_acoustic">Akustischer Sensor</string>
+    <string name="alert_distance">In %1$d m</string>
+    <string name="alert_banner_label">Überwachung voraus</string>
+    <string name="notif_service_title">OvervaagNav warnt vor Überwachung</string>
+    <string name="notif_service_text">Du wirst gewarnt, wenn du dich Technik näherst. Zum Öffnen tippen.</string>
+    <string name="notif_stop">Stopp</string>
+    <string name="notif_channel_service">Warnungen im Hintergrund</string>
+    <string name="notif_channel_alerts">Überwachungswarnungen</string>
+    <string name="notifications_denied">Benachrichtigungen sind aus. Hintergrundwarnungen gibt es nur als Ton.</string>
 </resources>

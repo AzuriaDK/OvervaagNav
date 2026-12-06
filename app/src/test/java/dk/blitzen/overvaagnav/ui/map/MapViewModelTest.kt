@@ -17,7 +17,11 @@ import dk.blitzen.overvaagnav.domain.model.SurveillancePoint
 import dk.blitzen.overvaagnav.domain.model.UserSettings
 import dk.blitzen.overvaagnav.domain.model.VoteType
 import dk.blitzen.overvaagnav.domain.repository.LocationRepository
+import dk.blitzen.overvaagnav.domain.model.ProximityAlert
+import dk.blitzen.overvaagnav.domain.model.ProximityState
 import dk.blitzen.overvaagnav.domain.repository.PointsRepository
+import dk.blitzen.overvaagnav.domain.repository.ProximityMonitor
+import kotlinx.coroutines.flow.MutableSharedFlow
 import dk.blitzen.overvaagnav.domain.repository.SettingsRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -80,9 +84,35 @@ class MapViewModelTest {
         override suspend fun completeOnboarding(rules: Map<Category, Rule>, region: MapRegion) {}
     }
 
+    private class FakeMonitor : ProximityMonitor {
+        val holders = mutableSetOf<String>()
+        override val state = MutableStateFlow(ProximityState())
+        override val alerts = MutableSharedFlow<ProximityAlert>()
+        override fun acquire(holder: String) { holders += holder }
+        override fun release(holder: String) { holders -= holder }
+    }
+
+    private val monitor = FakeMonitor()
+
     private fun TestScope.vm(points: FakePoints, location: FakeLocation = FakeLocation(true)): MapViewModel {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
-        return MapViewModel(points, location, FakeSettings())
+        return MapViewModel(points, location, FakeSettings(), monitor)
+    }
+
+    @Test
+    fun `map holds proximity monitor while visible`() = runTest {
+        val vm = vm(FakePoints(emptyList()))
+        vm.startMonitoring()
+        assertEquals(setOf("map-screen"), monitor.holders)
+        vm.stopMonitoring()
+        assertTrue(monitor.holders.isEmpty())
+    }
+
+    @Test
+    fun `alert mode follows settings`() = runTest {
+        val vm = vm(FakePoints(emptyList()))
+        advanceUntilIdle()
+        assertEquals(AlertMode.FOREGROUND_ONLY, vm.state.value.alertMode)
     }
 
     @After

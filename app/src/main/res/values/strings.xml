@@ -62,7 +62,7 @@
     <string name="alert_mode_foreground">Only when the app is open</string>
     <string name="alert_mode_foreground_desc">Location is only used while the app is on screen.</string>
     <string name="alert_mode_background">Also in the background</string>
-    <string name="alert_mode_background_desc">Warns even with the screen off. Shows a permanent notification and needs location access all the time.</string>
+    <string name="alert_mode_background_desc">Keeps warning with the screen off or another app open. Shows a permanent notification with a Stop button.</string>
     <string name="settings_map_region">Map area</string>
     <string name="settings_location">Location</string>
     <string name="settings_about">Privacy</string>
@@ -96,4 +96,20 @@
     <string name="error_forbidden">The server rejected the action.</string>
     <string name="error_not_found">The point no longer exists.</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
+
+    <!-- Advarsler (1.5) -->
+    <string name="alert_speech">%1$s in %2$d metres</string>
+    <string name="speech_anpr">Number plate scanner</string>
+    <string name="speech_cctv">Surveillance camera</string>
+    <string name="speech_wifi_bt">Wi-Fi and Bluetooth scanner</string>
+    <string name="speech_biometric">Face recognition camera</string>
+    <string name="speech_acoustic">Acoustic sensor</string>
+    <string name="alert_distance">In %1$d m</string>
+    <string name="alert_banner_label">Surveillance ahead</string>
+    <string name="notif_service_title">OvervaagNav is warning about surveillance</string>
+    <string name="notif_service_text">You will be warned when you approach equipment. Tap to open.</string>
+    <string name="notif_stop">Stop</string>
+    <string name="notif_channel_service">Background warnings</string>
+    <string name="notif_channel_alerts">Surveillance warnings</string>
+    <string name="notifications_denied">Notifications are off. Background warnings are only given as sound.</string>
 </resources>

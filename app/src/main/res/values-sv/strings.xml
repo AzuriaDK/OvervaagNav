@@ -58,7 +58,7 @@
     <string name="alert_mode_foreground">Bara när appen är öppen</string>
     <string name="alert_mode_foreground_desc">Positionen används bara medan appen visas på skärmen.</string>
     <string name="alert_mode_background">Även i bakgrunden</string>
-    <string name="alert_mode_background_desc">Varnar även med skärmen avstängd. Visar en fast avisering och kräver platsåtkomst hela tiden.</string>
+    <string name="alert_mode_background_desc">Varnar även med skärmen avstängd eller en annan app öppen. Visar en fast avisering med en Stoppa-knapp.</string>
     <string name="settings_map_region">Kartområde</string>
     <string name="settings_location">Position</string>
     <string name="settings_about">Integritet</string>
@@ -92,4 +92,20 @@
     <string name="error_forbidden">Servern avvisade åtgärden.</string>
     <string name="error_not_found">Punkten finns inte längre.</string>
     <string name="error_generic">Något gick fel. Försök igen.</string>
+
+    <!-- Advarsler (1.5) -->
+    <string name="alert_speech">%1$s om %2$d meter</string>
+    <string name="speech_anpr">Skyltläsare</string>
+    <string name="speech_cctv">Övervakningskamera</string>
+    <string name="speech_wifi_bt">Wi-Fi- och Bluetooth-skanner</string>
+    <string name="speech_biometric">Ansiktsigenkänning</string>
+    <string name="speech_acoustic">Akustisk sensor</string>
+    <string name="alert_distance">Om %1$d m</string>
+    <string name="alert_banner_label">Övervakning framför</string>
+    <string name="notif_service_title">OvervaagNav varnar för övervakning</string>
+    <string name="notif_service_text">Du varnas när du närmar dig utrustning. Tryck för att öppna.</string>
+    <string name="notif_stop">Stoppa</string>
+    <string name="notif_channel_service">Varningar i bakgrunden</string>
+    <string name="notif_channel_alerts">Övervakningsvarningar</string>
+    <string name="notifications_denied">Aviseringar är avstängda. Varningar i bakgrunden ges bara som ljud.</string>
 </resources>

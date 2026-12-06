@@ -1,5 +1,16 @@
 package dk.blitzen.overvaagnav.ui.settings
 
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -51,6 +62,15 @@ fun SettingsScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val settings = state.settings
+    val context = LocalContext.current
+    var notificationsEnabled by remember { mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled()) }
+    val notificationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        notificationsEnabled = NotificationManagerCompat.from(context).areNotificationsEnabled()
+    }
+    LifecycleResumeEffect(Unit) {
+        notificationsEnabled = NotificationManagerCompat.from(context).areNotificationsEnabled()
+        onPauseOrDispose { }
+    }
 
     Scaffold(
         topBar = {
@@ -119,8 +139,24 @@ fun SettingsScreen(
                     label = stringResource(mode.labelRes),
                     description = stringResource(mode.descriptionRes),
                     selected = settings.alertMode == mode,
-                    onClick = { viewModel.setAlertMode(mode) },
+                    onClick = {
+                        // Baggrundsadvarsler vises som notifikationer: spørg om lov på Android 13+.
+                        if (mode == AlertMode.BACKGROUND && needsNotificationPermission(context)) {
+                            notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        }
+                        viewModel.setAlertMode(mode)
+                    },
                 )
+            }
+            if (settings.alertMode == AlertMode.BACKGROUND && !notificationsEnabled) {
+                item {
+                    Text(
+                        stringResource(R.string.notifications_denied),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                    )
+                }
             }
 
             // Kortområde
@@ -166,6 +202,10 @@ fun SettingsScreen(
         }
     }
 }
+
+private fun needsNotificationPermission(context: Context): Boolean =
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
 
 @Composable
 private fun Divider() = HorizontalDivider(Modifier.padding(top = 12.dp))

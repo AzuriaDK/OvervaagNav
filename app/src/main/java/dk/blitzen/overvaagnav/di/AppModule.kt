@@ -17,7 +17,11 @@ import dk.blitzen.overvaagnav.data.repository.FavoritesRepositoryImpl
 import dk.blitzen.overvaagnav.data.repository.GeocodingRepositoryImpl
 import dk.blitzen.overvaagnav.domain.repository.GeocodingRepository
 import dk.blitzen.overvaagnav.domain.repository.LocationRepository
+import dk.blitzen.overvaagnav.domain.repository.ProximityMonitor
+import dk.blitzen.overvaagnav.location.AlertAnnouncer
+import dk.blitzen.overvaagnav.location.AlertPlayer
 import dk.blitzen.overvaagnav.location.PlatformLocationRepository
+import dk.blitzen.overvaagnav.location.ProximityMonitorImpl
 import dk.blitzen.overvaagnav.data.repository.PointsRepositoryImpl
 import dk.blitzen.overvaagnav.data.repository.RouteRepositoryImpl
 import dk.blitzen.overvaagnav.domain.repository.DeviceIdRepository
@@ -67,4 +71,10 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindLocationRepository(impl: PlatformLocationRepository): LocationRepository
+
+    @Binds
+    abstract fun bindProximityMonitor(impl: ProximityMonitorImpl): ProximityMonitor
+
+    @Binds
+    abstract fun bindAlertAnnouncer(impl: AlertPlayer): AlertAnnouncer
 }
