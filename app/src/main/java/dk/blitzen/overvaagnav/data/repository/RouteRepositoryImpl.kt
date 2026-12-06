@@ -23,6 +23,7 @@ class RouteRepositoryImpl @Inject constructor(
         origin: LatLng,
         destination: LatLng,
         avoidCategories: Set<Category>,
+        language: String?,
     ): AppResult<RoutePlan> {
         val uuid = deviceId.getDeviceId()
         // avoid_categories sendes altid eksplicit: udelades feltet, undgår backenden alle fem kategorier.
@@ -31,6 +32,7 @@ class RouteRepositoryImpl @Inject constructor(
             destination = listOf(destination.latitude, destination.longitude),
             avoidCategories = avoidCategories.sortedBy { it.ordinal }.map { it.apiValue },
             deviceUuid = uuid,
+            language = language,
         )
         return apiCall { api.planRoute(body).toDomain() }
     }

@@ -126,3 +126,24 @@ Seed-punkterne ligger bl.a. på Rådhuspladsen (55.679, 12.569).
 
 Opret et issue i repoet med telefonmodel, Android-version, trin/branch, hvad der skete, og gerne et
 uddrag af `adb logcat`.
+
+### Trin 1.6: Ruteplanlægning, adressesøgning og favoritter
+Kræver positionstilladelse og GPS. Adressesøgning kræver backend-punkt **B1** i `docs/BACKEND_CHANGES.md`.
+- [ ] *Planlæg rute* på kortet åbner søgning. Skriv "Vesterbrogade 1 Kbh": forslag vises efter et øjeblik.
+- [ ] Uden B1 på serveren: forklarende tekst om, at adressesøgning ikke er tilgængelig endnu (ingen crash).
+- [ ] Skriv koordinater, fx `55.6761, 12.5683`: øverst vises "Kør til 55.67610, 12.56830".
+- [ ] *Vælg på kortet*: flyt kortet, så korset er på målet, og tryk *Vælg dette sted*.
+- [ ] Under beregning vises "Beregner ruter…" med *Annuller*.
+- [ ] Resultat: begge ruter tegnes (rød = hurtigste, grøn = uden om overvågning). Den valgte er tykkest.
+      Kortet zoomer, så begge ruter kan ses. Overvågningspunkter på ruten vises.
+- [ ] Sammenligningen viser afstand og tid for begge, antal punkter på den hurtigste rute og
+      "x km og y min længere" (eller "Ingen omvej nødvendig") for den anden.
+- [ ] Er ingen kategorier sat til *Undgå*, forklares det, at ruterne er ens.
+- [ ] Stjernen gemmer destinationen som favorit (navn kan rettes). Den findes derefter under *Favoritter*.
+- [ ] *Start*: næste instruktion og afstand vises stort øverst; resterende afstand og tid nederst.
+      Kortet følger din position. Nærhedsadvarsler virker under navigation.
+- [ ] Kør væk fra ruten (over 60 m i 3 positioner): "Du er væk fra ruten" med *Beregn igen*.
+- [ ] Ved målet: "Du er fremme". *Afslut* går tilbage til sammenligningen; tilbage-knappen også.
+- [ ] Instruktionerne er på appens sprog, når backend-punkt **B8** er lavet (ellers Valhallas standardsprog).
+- [ ] *Favoritter* på kortet: listen hentes fra serveren. Tryk planlægger straks rute dertil.
+      Papirkurven sletter efter bekræftelse.

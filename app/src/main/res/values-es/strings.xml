@@ -108,4 +108,41 @@
     <string name="notif_channel_service">Avisos en segundo plano</string>
     <string name="notif_channel_alerts">Avisos de vigilancia</string>
     <string name="notifications_denied">Las notificaciones están desactivadas. Los avisos en segundo plano solo serán sonoros.</string>
+
+    <!-- Rute og favoritter (1.6) -->
+    <string name="route_title">Planificar ruta</string>
+    <string name="route_search_hint">Calle, número, ciudad</string>
+    <string name="route_search_unavailable">La búsqueda de direcciones aún no está disponible. Elige en el mapa, escribe coordenadas o usa un favorito.</string>
+    <string name="route_no_results">No se encontraron direcciones</string>
+    <string name="route_pick_on_map">Elegir en el mapa</string>
+    <string name="route_use_coordinates">Ir a %1$s</string>
+    <string name="route_map_pick_hint">Mueve el mapa hasta que la cruz esté sobre tu destino.</string>
+    <string name="route_map_pick_confirm">Elegir este lugar</string>
+    <string name="route_planning">Calculando rutas…</string>
+    <string name="route_error">No se pudo calcular la ruta.</string>
+    <string name="route_need_location">Se necesita tu ubicación para calcular una ruta. Permite el acceso a la ubicación y espera al GPS.</string>
+    <string name="route_option_normal">Ruta más rápida</string>
+    <string name="route_option_avoided">Evitando la vigilancia</string>
+    <string name="route_points_on_route">%1$d puntos de vigilancia en el camino</string>
+    <string name="route_extra">%1$s y %2$s más</string>
+    <string name="route_same">No hace falta desvío</string>
+    <string name="route_no_avoid_categories">Ninguna categoría está en Evitar, así que las rutas son iguales. Cámbialo en Ajustes.</string>
+    <string name="route_start">Iniciar</string>
+    <string name="route_save_favorite">Guardar como favorito</string>
+    <string name="route_favorite_name">Nombre</string>
+    <string name="route_favorite_saved">Guardado como favorito</string>
+    <string name="route_cancel">Cancelar</string>
+    <string name="route_save">Guardar</string>
+    <string name="nav_end">Finalizar</string>
+    <string name="nav_off_route">Te has salido de la ruta</string>
+    <string name="nav_recalculate">Recalcular</string>
+    <string name="nav_arrived">Has llegado</string>
+    <string name="nav_remaining">%1$s · quedan %2$s</string>
+    <string name="favorites_empty">Aún no hay favoritos. Guarda un destino desde la planificación de rutas con la estrella.</string>
+    <string name="favorites_delete">Eliminar favorito</string>
+    <string name="favorites_deleted">Favorito eliminado</string>
+    <string name="time_minutes">%1$d min</string>
+    <string name="time_hours_minutes">%1$d h %2$d min</string>
+    <string name="distance_meters">%1$d m</string>
+    <string name="distance_km">%1$s km</string>
 </resources>

@@ -108,4 +108,41 @@
     <string name="notif_channel_service">Alertes en arrière-plan</string>
     <string name="notif_channel_alerts">Alertes de surveillance</string>
     <string name="notifications_denied">Les notifications sont désactivées. Les alertes en arrière-plan sont uniquement sonores.</string>
+
+    <!-- Rute og favoritter (1.6) -->
+    <string name="route_title">Planifier un itinéraire</string>
+    <string name="route_search_hint">Rue, numéro, ville</string>
+    <string name="route_search_unavailable">La recherche d\'adresse n\'est pas encore disponible. Choisissez sur la carte, saisissez des coordonnées ou utilisez un favori.</string>
+    <string name="route_no_results">Aucune adresse trouvée</string>
+    <string name="route_pick_on_map">Choisir sur la carte</string>
+    <string name="route_use_coordinates">Aller à %1$s</string>
+    <string name="route_map_pick_hint">Déplacez la carte pour placer la croix sur votre destination.</string>
+    <string name="route_map_pick_confirm">Choisir ce lieu</string>
+    <string name="route_planning">Calcul des itinéraires…</string>
+    <string name="route_error">Impossible de calculer l\'itinéraire.</string>
+    <string name="route_need_location">Votre position est nécessaire pour calculer un itinéraire. Autorisez l\'accès à la position et attendez le GPS.</string>
+    <string name="route_option_normal">Itinéraire le plus rapide</string>
+    <string name="route_option_avoided">En évitant la surveillance</string>
+    <string name="route_points_on_route">%1$d points de surveillance en chemin</string>
+    <string name="route_extra">%1$s et %2$s de plus</string>
+    <string name="route_same">Aucun détour nécessaire</string>
+    <string name="route_no_avoid_categories">Aucune catégorie n\'est réglée sur Éviter, les itinéraires sont donc identiques. Modifiez-le dans les Paramètres.</string>
+    <string name="route_start">Démarrer</string>
+    <string name="route_save_favorite">Enregistrer en favori</string>
+    <string name="route_favorite_name">Nom</string>
+    <string name="route_favorite_saved">Enregistré en favori</string>
+    <string name="route_cancel">Annuler</string>
+    <string name="route_save">Enregistrer</string>
+    <string name="nav_end">Terminer</string>
+    <string name="nav_off_route">Vous avez quitté l\'itinéraire</string>
+    <string name="nav_recalculate">Recalculer</string>
+    <string name="nav_arrived">Vous êtes arrivé</string>
+    <string name="nav_remaining">%1$s · %2$s restantes</string>
+    <string name="favorites_empty">Aucun favori pour l\'instant. Enregistrez une destination depuis la planification avec l\'étoile.</string>
+    <string name="favorites_delete">Supprimer le favori</string>
+    <string name="favorites_deleted">Favori supprimé</string>
+    <string name="time_minutes">%1$d min</string>
+    <string name="time_hours_minutes">%1$d h %2$d min</string>
+    <string name="distance_meters">%1$d m</string>
+    <string name="distance_km">%1$s km</string>
 </resources>

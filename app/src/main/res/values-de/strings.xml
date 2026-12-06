@@ -108,4 +108,41 @@
     <string name="notif_channel_service">Warnungen im Hintergrund</string>
     <string name="notif_channel_alerts">Überwachungswarnungen</string>
     <string name="notifications_denied">Benachrichtigungen sind aus. Hintergrundwarnungen gibt es nur als Ton.</string>
+
+    <!-- Rute og favoritter (1.6) -->
+    <string name="route_title">Route planen</string>
+    <string name="route_search_hint">Straße, Nummer, Ort</string>
+    <string name="route_search_unavailable">Die Adresssuche ist noch nicht verfügbar. Wähle auf der Karte, gib Koordinaten ein oder nutze einen Favoriten.</string>
+    <string name="route_no_results">Keine Adressen gefunden</string>
+    <string name="route_pick_on_map">Auf der Karte wählen</string>
+    <string name="route_use_coordinates">Fahre zu %1$s</string>
+    <string name="route_map_pick_hint">Verschiebe die Karte, bis das Kreuz auf deinem Ziel liegt.</string>
+    <string name="route_map_pick_confirm">Diesen Ort wählen</string>
+    <string name="route_planning">Routen werden berechnet…</string>
+    <string name="route_error">Die Route konnte nicht berechnet werden.</string>
+    <string name="route_need_location">Für die Routenberechnung wird dein Standort benötigt. Erlaube den Standortzugriff und warte auf GPS.</string>
+    <string name="route_option_normal">Schnellste Route</string>
+    <string name="route_option_avoided">Um Überwachung herum</string>
+    <string name="route_points_on_route">%1$d Überwachungspunkte unterwegs</string>
+    <string name="route_extra">%1$s und %2$s länger</string>
+    <string name="route_same">Kein Umweg nötig</string>
+    <string name="route_no_avoid_categories">Keine Kategorie ist auf Meiden gesetzt, daher sind die Routen gleich. Das lässt sich in den Einstellungen ändern.</string>
+    <string name="route_start">Starten</string>
+    <string name="route_save_favorite">Als Favorit speichern</string>
+    <string name="route_favorite_name">Name</string>
+    <string name="route_favorite_saved">Als Favorit gespeichert</string>
+    <string name="route_cancel">Abbrechen</string>
+    <string name="route_save">Speichern</string>
+    <string name="nav_end">Beenden</string>
+    <string name="nav_off_route">Du bist von der Route abgekommen</string>
+    <string name="nav_recalculate">Neu berechnen</string>
+    <string name="nav_arrived">Du hast dein Ziel erreicht</string>
+    <string name="nav_remaining">%1$s · noch %2$s</string>
+    <string name="favorites_empty">Noch keine Favoriten. Speichere ein Ziel in der Routenplanung mit dem Stern.</string>
+    <string name="favorites_delete">Favorit löschen</string>
+    <string name="favorites_deleted">Favorit gelöscht</string>
+    <string name="time_minutes">%1$d Min.</string>
+    <string name="time_hours_minutes">%1$d Std. %2$d Min.</string>
+    <string name="distance_meters">%1$d m</string>
+    <string name="distance_km">%1$s km</string>
 </resources>
