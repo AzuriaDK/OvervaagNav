@@ -228,6 +228,18 @@ class MapViewModelTest {
     }
 
     @Test
+    fun `after a report the map thanks the user and reloads`() = runTest {
+        val repo = FakePoints(listOf(point))
+        val vm = vm(repo)
+        vm.onViewportIdle(copenhagen, 13.0)
+        advanceUntilIdle()
+        vm.onPointReported()
+        advanceUntilIdle()
+        assertEquals(R.string.report_thanks, vm.messages.first().text)
+        assertEquals(2, repo.getCalls)
+    }
+
+    @Test
     fun `bounding box expansion stays within valid coordinates`() {
         val e = BoundingBox(-89.0, -179.0, 89.0, 179.0).expanded(0.5)
         assertEquals(-90.0, e.minLat, 0.0)

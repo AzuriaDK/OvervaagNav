@@ -75,7 +75,6 @@
     <string name="map_zoom_in">Acerca el mapa para ver los puntos de vigilancia</string>
     <string name="map_location_needed">Permite el acceso a la ubicación para verte en el mapa</string>
     <string name="map_waiting_for_location">Esperando la posición GPS…</string>
-    <string name="map_coming_soon">Llegará en una versión posterior</string>
     <string name="point_ask">¿Sigue ahí el equipo?</string>
     <string name="point_verify">Confirmar</string>
     <string name="point_dispute">No está</string>
@@ -145,4 +144,31 @@
     <string name="time_hours_minutes">%1$d h %2$d min</string>
     <string name="distance_meters">%1$d m</string>
     <string name="distance_km">%1$s km</string>
+
+    <!-- Indberetning (1.7) -->
+    <string name="report_title">Informar de un equipo</string>
+    <string name="report_location_hint">Mueve el mapa hasta que la cruz quede justo sobre el equipo. Se muestran los puntos existentes para ver si ya está informado.</string>
+    <string name="report_category">Tipo de equipo</string>
+    <string name="report_choose_category">Elige el tipo de equipo.</string>
+    <string name="report_direction">Dirección (opcional)</string>
+    <string name="report_direction_toggle">El equipo apunta en una dirección concreta</string>
+    <string name="report_use_compass">Usar brújula</string>
+    <string name="report_compass_hint">Apunta la parte trasera del teléfono como el equipo y toca Usar brújula, o ajusta la dirección con el control deslizante.</string>
+    <string name="report_compass_failed">No se pudo leer la brújula. Ajusta la dirección con el control deslizante.</string>
+    <string name="report_comment">Comentario (opcional)</string>
+    <string name="report_comment_hint">P. ej. montado en la farola junto al cruce</string>
+    <string name="report_photo">Foto (opcional)</string>
+    <string name="report_take_photo">Hacer foto</string>
+    <string name="report_pick_photo">De la galería</string>
+    <string name="report_photo_hint">Una foto hecha en el lugar con la ubicación activada en la cámara puede confirmar el punto rápidamente.</string>
+    <string name="report_remove_photo">Quitar foto</string>
+    <string name="report_photo_within">La foto se hizo a %1$d m del punto y puede confirmarlo.</string>
+    <string name="report_photo_too_far">La foto se hizo a %1$d m del punto (más de 50 m), así que no puede confirmarlo. Aun así se puede enviar.</string>
+    <string name="report_photo_no_gps">La foto no tiene datos de ubicación, así que no puede confirmar el punto automáticamente. Aun así se puede enviar.</string>
+    <string name="report_exif_stripped_server">Los datos de ubicación y de la cámara (EXIF) se eliminan de la foto en nuestro servidor antes de guardarla.</string>
+    <string name="report_exif_stripped_device">Los datos de ubicación y de la cámara (EXIF) se eliminan en tu teléfono antes de enviar la foto.</string>
+    <string name="report_photo_failed">No se pudo leer la foto.</string>
+    <string name="report_submit">Enviar informe</string>
+    <string name="report_rejected">El servidor rechazó el informe.</string>
+    <string name="report_thanks">¡Gracias! Tu informe se ha enviado y espera confirmación.</string>
 </resources>

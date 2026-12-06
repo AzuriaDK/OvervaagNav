@@ -14,6 +14,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import dk.blitzen.overvaagnav.ui.favorites.FavoritesScreen
 import dk.blitzen.overvaagnav.ui.map.MapScreen
+import dk.blitzen.overvaagnav.ui.report.ReportScreen
 import dk.blitzen.overvaagnav.ui.route.RouteScreen
 import dk.blitzen.overvaagnav.ui.onboarding.OnboardingScreen
 import dk.blitzen.overvaagnav.ui.settings.SettingsScreen
@@ -34,6 +35,12 @@ data class PlanRouteRoute(val lat: Double? = null, val lon: Double? = null, val 
 
 @Serializable
 object FavoritesRoute
+
+@Serializable
+object ReportRoute
+
+/** Sættes på kortets back stack-entry, når en indberetning er sendt. */
+private const val KEY_REPORTED = "point_reported"
 
 @Composable
 fun AppNavHost(rootViewModel: RootViewModel = hiltViewModel()) {
@@ -57,11 +64,24 @@ fun AppNavHost(rootViewModel: RootViewModel = hiltViewModel()) {
                 },
             )
         }
-        composable<MapRoute> {
+        composable<MapRoute> { entry ->
+            val reported by entry.savedStateHandle.getStateFlow(KEY_REPORTED, false).collectAsStateWithLifecycle()
             MapScreen(
                 onOpenSettings = { navController.navigate(SettingsRoute) },
                 onOpenRoute = { navController.navigate(PlanRouteRoute()) },
                 onOpenFavorites = { navController.navigate(FavoritesRoute) },
+                onOpenReport = { navController.navigate(ReportRoute) },
+                pointReported = reported,
+                onPointReportedHandled = { entry.savedStateHandle[KEY_REPORTED] = false },
+            )
+        }
+        composable<ReportRoute> {
+            ReportScreen(
+                onBack = { navController.popBackStack() },
+                onSubmitted = {
+                    navController.previousBackStackEntry?.savedStateHandle?.set(KEY_REPORTED, true)
+                    navController.popBackStack()
+                },
             )
         }
         composable<PlanRouteRoute> {

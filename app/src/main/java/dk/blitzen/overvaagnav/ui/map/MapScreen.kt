@@ -57,6 +57,9 @@ fun MapScreen(
     onOpenSettings: () -> Unit,
     onOpenRoute: () -> Unit,
     onOpenFavorites: () -> Unit,
+    onOpenReport: () -> Unit,
+    pointReported: Boolean,
+    onPointReportedHandled: () -> Unit,
     viewModel: MapViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -64,6 +67,13 @@ fun MapScreen(
     val proximity by viewModel.proximity.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
+
+    LaunchedEffect(pointReported) {
+        if (pointReported) {
+            viewModel.onPointReported()
+            onPointReportedHandled()
+        }
+    }
 
     LaunchedEffect(userLocation) {
         userLocation?.let(viewModel::onLocationFix)
@@ -155,7 +165,7 @@ fun MapScreen(
                     highlighted = state.followUser,
                 )
                 ExtendedFloatingActionButton(
-                    onClick = viewModel::comingSoon,
+                    onClick = onOpenReport,
                     icon = { Icon(Icons.Filled.AddLocationAlt, contentDescription = null) },
                     text = { Text(stringResource(R.string.map_report)) },
                     containerColor = MaterialTheme.colorScheme.primary,

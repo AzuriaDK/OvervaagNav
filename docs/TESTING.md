@@ -147,3 +147,21 @@ Kræver positionstilladelse og GPS. Adressesøgning kræver backend-punkt **B1**
 - [ ] Instruktionerne er på appens sprog, når backend-punkt **B8** er lavet (ellers Valhallas standardsprog).
 - [ ] *Favoritter* på kortet: listen hentes fra serveren. Tryk planlægger straks rute dertil.
       Papirkurven sletter efter bekræftelse.
+
+### Trin 1.7: Indberetning
+- [ ] *Indberet* på kortet åbner indberetning. Kortet øverst centreres på din position; eksisterende punkter
+      i nærheden vises, når der er zoomet ind.
+- [ ] Flyt kortet: koordinaterne under kortet følger sigtekornet.
+- [ ] *Send indberetning* er først aktiv, når en type udstyr er valgt.
+- [ ] Retning: slå til, brug skyderen, eller peg telefonens bagside mod det, udstyret peger på, og tryk
+      *Brug kompas*. Pilen og graderne opdateres (geografisk nord, korrigeret for misvisning).
+- [ ] Kommentar: højst 500 tegn (tæller vises).
+- [ ] *Tag foto* åbner kameraet; annulleres det, sker der intet. *Fra galleri* åbner Androids billedvælger.
+- [ ] Foto taget på stedet med position slået til i kameraet: "taget X m fra punktet og kan bekræfte det" (grøn).
+      Flyttes sigtekornet over 50 m væk: advarsel om, at det ikke kan bekræfte.
+- [ ] Foto fra galleriet: "ingen positionsdata" (Androids billedvælger fjerner positionen). Det kan stadig sendes.
+- [ ] Teksten om, at EXIF fjernes på serveren, vises under fotoet.
+- [ ] Send med og uden foto: tilbage på kortet "Tak! Din indberetning er sendt …", og punktet vises som
+      *Afventer* med stiplet kant. Detaljearket viser *Din indberetning* og *Slet min indberetning*.
+- [ ] Stort kamerafoto (5–10 MB) sendes uden fejl. Ved fejl: tjek backend-punkt **B9** (uploadgrænse).
+- [ ] Flytilstand under afsendelse: "Ingen forbindelse. Prøv igen." og formularen bevares.
