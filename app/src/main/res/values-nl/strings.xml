@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_back">Terug</string>
+    <string name="nav_settings">Instellingen</string>
+
+    <string name="map_placeholder_title">Kaart volgt binnenkort</string>
+    <string name="map_placeholder_body">Kaart, live-positie en surveillancepunten komen in stap 1.4.</string>
+    <string name="privacy_note">Geen account. Geen tracking. Je ID blijft op deze telefoon.</string>
+    <string name="device_id_label">Lokale apparaat-ID</string>
+
+    <string name="settings_title">Instellingen</string>
+    <string name="settings_language">Taal</string>
+    <string name="settings_language_system">Systeemtaal</string>
+    <string name="settings_categories">Surveillancecategorieën</string>
+
+    <string name="category_anpr">Kentekenscanner</string>
+    <string name="category_cctv">Straat-/stoepcamera</string>
+    <string name="category_wifi_bt">Wifi-/Bluetooth-sniffer</string>
+    <string name="category_biometric">Biometrie / gezichtsherkenning</string>
+    <string name="category_acoustic">Akoestische sensor / schotdetector</string>
+
+    <string name="rule_show_only">Alleen tonen</string>
+    <string name="rule_alert">Waarschuwen</string>
+    <string name="rule_avoid">Vermijden</string>
+
+    <string name="status_pending">In behandeling</string>
+    <string name="status_verified">Bevestigd</string>
+    <string name="status_disputed">Betwist</string>
+</resources>

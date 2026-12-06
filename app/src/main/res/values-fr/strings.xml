@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_back">Retour</string>
+    <string name="nav_settings">Paramètres</string>
+
+    <string name="map_placeholder_title">Carte bientôt disponible</string>
+    <string name="map_placeholder_body">La carte, la position en direct et les points de surveillance arrivent à l\'étape 1.4.</string>
+    <string name="privacy_note">Aucun compte. Aucun pistage. Votre identifiant reste sur ce téléphone.</string>
+    <string name="device_id_label">Identifiant local de l\'appareil</string>
+
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_language_system">Langue du système</string>
+    <string name="settings_categories">Catégories de surveillance</string>
+
+    <string name="category_anpr">Lecteur de plaques</string>
+    <string name="category_cctv">Vidéosurveillance de rue / trottoir</string>
+    <string name="category_wifi_bt">Capteur Wi-Fi / Bluetooth</string>
+    <string name="category_biometric">Biométrie / reconnaissance faciale</string>
+    <string name="category_acoustic">Capteur acoustique / détecteur de tirs</string>
+
+    <string name="rule_show_only">Afficher seulement</string>
+    <string name="rule_alert">Alerter</string>
+    <string name="rule_avoid">Éviter</string>
+
+    <string name="status_pending">En attente</string>
+    <string name="status_verified">Vérifié</string>
+    <string name="status_disputed">Contesté</string>
+</resources>

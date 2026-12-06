@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_back">Atrás</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <string name="map_placeholder_title">Mapa próximamente</string>
+    <string name="map_placeholder_body">El mapa, la posición en directo y los puntos de vigilancia llegan en el paso 1.4.</string>
+    <string name="privacy_note">Sin cuenta. Sin rastreo. Tu ID se queda en este teléfono.</string>
+    <string name="device_id_label">ID local del dispositivo</string>
+
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_system">Idioma del sistema</string>
+    <string name="settings_categories">Categorías de vigilancia</string>
+
+    <string name="category_anpr">Lector de matrículas</string>
+    <string name="category_cctv">Videovigilancia de calle / acera</string>
+    <string name="category_wifi_bt">Rastreador Wi-Fi / Bluetooth</string>
+    <string name="category_biometric">Biometría / reconocimiento facial</string>
+    <string name="category_acoustic">Sensor acústico / detector de disparos</string>
+
+    <string name="rule_show_only">Solo mostrar</string>
+    <string name="rule_alert">Avisar</string>
+    <string name="rule_avoid">Evitar</string>
+
+    <string name="status_pending">Pendiente</string>
+    <string name="status_verified">Verificado</string>
+    <string name="status_disputed">Disputado</string>
+</resources>

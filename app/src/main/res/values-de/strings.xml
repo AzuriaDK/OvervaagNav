@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_back">Zurück</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <string name="map_placeholder_title">Karte folgt in Kürze</string>
+    <string name="map_placeholder_body">Karte, Live-Position und Überwachungspunkte kommen in Schritt 1.4.</string>
+    <string name="privacy_note">Kein Konto. Kein Tracking. Deine ID bleibt auf diesem Telefon.</string>
+    <string name="device_id_label">Lokale Geräte-ID</string>
+
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_language">Sprache</string>
+    <string name="settings_language_system">Systemsprache</string>
+    <string name="settings_categories">Überwachungskategorien</string>
+
+    <string name="category_anpr">Kennzeichenscanner</string>
+    <string name="category_cctv">Straßen-/Gehwegüberwachung</string>
+    <string name="category_wifi_bt">WLAN-/Bluetooth-Sniffer</string>
+    <string name="category_biometric">Biometrie / Gesichtserkennung</string>
+    <string name="category_acoustic">Akustischer Sensor / Schussdetektor</string>
+
+    <string name="rule_show_only">Nur anzeigen</string>
+    <string name="rule_alert">Warnen</string>
+    <string name="rule_avoid">Meiden</string>
+
+    <string name="status_pending">Ausstehend</string>
+    <string name="status_verified">Bestätigt</string>
+    <string name="status_disputed">Bestritten</string>
+</resources>

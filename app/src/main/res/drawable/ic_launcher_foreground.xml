@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Midlertidigt ikon: et overstreget øje i en rutepil. Tegnet inden for adaptive-ikonets sikre zone (66 dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Øjets omrids -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/launcher_foreground"
+        android:strokeWidth="5"
+        android:strokeLineJoin="round"
+        android:pathData="M30,54 Q54,30 78,54 Q54,78 30,54 Z" />
+    <!-- Pupil -->
+    <path
+        android:fillColor="@color/launcher_foreground"
+        android:pathData="M54,54 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+    <!-- Streg over -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/launcher_foreground"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M36,74 L72,34" />
+</vector>
