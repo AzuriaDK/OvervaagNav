@@ -112,4 +112,41 @@
     <string name="notif_channel_service">Background warnings</string>
     <string name="notif_channel_alerts">Surveillance warnings</string>
     <string name="notifications_denied">Notifications are off. Background warnings are only given as sound.</string>
+
+    <!-- Rute og favoritter (1.6) -->
+    <string name="route_title">Plan route</string>
+    <string name="route_search_hint">Street, number, town</string>
+    <string name="route_search_unavailable">Address search is not available yet. Choose on the map, enter coordinates or use a favourite.</string>
+    <string name="route_no_results">No addresses found</string>
+    <string name="route_pick_on_map">Choose on the map</string>
+    <string name="route_use_coordinates">Go to %1$s</string>
+    <string name="route_map_pick_hint">Move the map so the cross is on your destination.</string>
+    <string name="route_map_pick_confirm">Choose this place</string>
+    <string name="route_planning">Calculating routes…</string>
+    <string name="route_error">Could not calculate the route.</string>
+    <string name="route_need_location">Your position is needed to calculate a route. Allow location access and wait for GPS.</string>
+    <string name="route_option_normal">Fastest route</string>
+    <string name="route_option_avoided">Around surveillance</string>
+    <string name="route_points_on_route">%1$d surveillance points on the way</string>
+    <string name="route_extra">%1$s and %2$s longer</string>
+    <string name="route_same">No detour needed</string>
+    <string name="route_no_avoid_categories">No categories are set to Avoid, so the routes are the same. Change this in Settings.</string>
+    <string name="route_start">Start</string>
+    <string name="route_save_favorite">Save as favourite</string>
+    <string name="route_favorite_name">Name</string>
+    <string name="route_favorite_saved">Saved as favourite</string>
+    <string name="route_cancel">Cancel</string>
+    <string name="route_save">Save</string>
+    <string name="nav_end">End</string>
+    <string name="nav_off_route">You are off the route</string>
+    <string name="nav_recalculate">Recalculate</string>
+    <string name="nav_arrived">You have arrived</string>
+    <string name="nav_remaining">%1$s · %2$s left</string>
+    <string name="favorites_empty">No favourites yet. Save a destination from route planning with the star.</string>
+    <string name="favorites_delete">Delete favourite</string>
+    <string name="favorites_deleted">Favourite deleted</string>
+    <string name="time_minutes">%1$d min</string>
+    <string name="time_hours_minutes">%1$d h %2$d min</string>
+    <string name="distance_meters">%1$d m</string>
+    <string name="distance_km">%1$s km</string>
 </resources>

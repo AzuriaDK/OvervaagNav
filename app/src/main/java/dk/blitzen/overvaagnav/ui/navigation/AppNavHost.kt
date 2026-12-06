@@ -12,7 +12,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import dk.blitzen.overvaagnav.ui.favorites.FavoritesScreen
 import dk.blitzen.overvaagnav.ui.map.MapScreen
+import dk.blitzen.overvaagnav.ui.route.RouteScreen
 import dk.blitzen.overvaagnav.ui.onboarding.OnboardingScreen
 import dk.blitzen.overvaagnav.ui.settings.SettingsScreen
 import kotlinx.serialization.Serializable
@@ -26,7 +28,12 @@ object MapRoute
 @Serializable
 object SettingsRoute
 
-// Indberetning (1.7), rute og favoritter (1.6) tilføjes her i de kommende trin.
+/** Ruteplanlægning. Med koordinater (fra en favorit) planlægges der straks. */
+@Serializable
+data class PlanRouteRoute(val lat: Double? = null, val lon: Double? = null, val name: String? = null)
+
+@Serializable
+object FavoritesRoute
 
 @Composable
 fun AppNavHost(rootViewModel: RootViewModel = hiltViewModel()) {
@@ -51,7 +58,24 @@ fun AppNavHost(rootViewModel: RootViewModel = hiltViewModel()) {
             )
         }
         composable<MapRoute> {
-            MapScreen(onOpenSettings = { navController.navigate(SettingsRoute) })
+            MapScreen(
+                onOpenSettings = { navController.navigate(SettingsRoute) },
+                onOpenRoute = { navController.navigate(PlanRouteRoute()) },
+                onOpenFavorites = { navController.navigate(FavoritesRoute) },
+            )
+        }
+        composable<PlanRouteRoute> {
+            RouteScreen(onBack = { navController.popBackStack() })
+        }
+        composable<FavoritesRoute> {
+            FavoritesScreen(
+                onBack = { navController.popBackStack() },
+                onNavigateTo = { fav ->
+                    navController.navigate(PlanRouteRoute(fav.location.latitude, fav.location.longitude, fav.name)) {
+                        popUpTo(MapRoute)
+                    }
+                },
+            )
         }
         composable<SettingsRoute> {
             SettingsScreen(

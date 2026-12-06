@@ -108,4 +108,41 @@
     <string name="notif_channel_service">Advarsler i baggrunden</string>
     <string name="notif_channel_alerts">Overvågningsadvarsler</string>
     <string name="notifications_denied">Notifikationer er slået fra. Advarsler i baggrunden gives kun som lyd.</string>
+
+    <!-- Rute og favoritter (1.6) -->
+    <string name="route_title">Planlæg rute</string>
+    <string name="route_search_hint">Vejnavn, nummer, by</string>
+    <string name="route_search_unavailable">Adressesøgning er ikke tilgængelig endnu. Vælg på kortet, skriv koordinater eller brug en favorit.</string>
+    <string name="route_no_results">Ingen adresser fundet</string>
+    <string name="route_pick_on_map">Vælg på kortet</string>
+    <string name="route_use_coordinates">Kør til %1$s</string>
+    <string name="route_map_pick_hint">Flyt kortet, så korset er på din destination.</string>
+    <string name="route_map_pick_confirm">Vælg dette sted</string>
+    <string name="route_planning">Beregner ruter…</string>
+    <string name="route_error">Kunne ikke beregne ruten.</string>
+    <string name="route_need_location">Din position er nødvendig for at beregne en rute. Giv adgang til position, og vent på GPS.</string>
+    <string name="route_option_normal">Hurtigste rute</string>
+    <string name="route_option_avoided">Uden om overvågning</string>
+    <string name="route_points_on_route">%1$d overvågningspunkter undervejs</string>
+    <string name="route_extra">%1$s og %2$s længere</string>
+    <string name="route_same">Ingen omvej nødvendig</string>
+    <string name="route_no_avoid_categories">Ingen kategorier er sat til Undgå, så ruterne er ens. Det ændres under Indstillinger.</string>
+    <string name="route_start">Start</string>
+    <string name="route_save_favorite">Gem som favorit</string>
+    <string name="route_favorite_name">Navn</string>
+    <string name="route_favorite_saved">Gemt som favorit</string>
+    <string name="route_cancel">Annuller</string>
+    <string name="route_save">Gem</string>
+    <string name="nav_end">Afslut</string>
+    <string name="nav_off_route">Du er væk fra ruten</string>
+    <string name="nav_recalculate">Beregn igen</string>
+    <string name="nav_arrived">Du er fremme</string>
+    <string name="nav_remaining">%1$s · %2$s tilbage</string>
+    <string name="favorites_empty">Ingen favoritter endnu. Gem en destination fra ruteplanlægningen med stjernen.</string>
+    <string name="favorites_delete">Slet favorit</string>
+    <string name="favorites_deleted">Favorit slettet</string>
+    <string name="time_minutes">%1$d min</string>
+    <string name="time_hours_minutes">%1$d t %2$d min</string>
+    <string name="distance_meters">%1$d m</string>
+    <string name="distance_km">%1$s km</string>
 </resources>

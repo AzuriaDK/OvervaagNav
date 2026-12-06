@@ -30,15 +30,24 @@ import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 import org.maplibre.android.style.expressions.Expression
 import org.maplibre.android.style.layers.CircleLayer
+import org.maplibre.android.style.layers.LineLayer
 import org.maplibre.android.style.layers.Property
 import org.maplibre.android.style.layers.PropertyFactory
 import org.maplibre.android.style.layers.SymbolLayer
 import org.maplibre.android.style.sources.GeoJsonSource
 import org.maplibre.geojson.Feature
 import org.maplibre.geojson.FeatureCollection
+import org.maplibre.geojson.LineString
 import org.maplibre.geojson.Point
 import androidx.compose.ui.graphics.toArgb
 import org.maplibre.android.geometry.LatLng as MlLatLng
+
+/** En rute tegnet på kortet. [highlighted] tegnes bredest og øverst. */
+data class RouteLine(
+    val coordinates: List<LatLng>,
+    val color: androidx.compose.ui.graphics.Color,
+    val highlighted: Boolean,
+)
 
 /** Kommandoer til kortets kamera fra ViewModel'en. */
 sealed interface CameraCommand {
@@ -61,6 +70,9 @@ fun SurveillanceMap(
     onPointClick: (pointId: String) -> Unit,
     onUserGesture: () -> Unit,
     modifier: Modifier = Modifier,
+    routes: List<RouteLine> = emptyList(),
+    destination: LatLng? = null,
+    followZoom: Double? = null,
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
@@ -136,6 +148,7 @@ fun SurveillanceMap(
             }
             m.setStyle(Style.Builder().fromUri(STYLE_URL)) { s ->
                 markerBitmaps.forEach { (id, bitmap) -> s.addImage(id, bitmap) }
+                addRouteLayers(s)
                 addPointLayers(s)
                 addUserLayers(s)
                 m.moveCamera(CameraUpdateFactory.newLatLngBounds(initialBounds.toMl(), px(24)))
@@ -151,6 +164,14 @@ fun SurveillanceMap(
 
     LaunchedEffect(style, userLocation) {
         style?.getSourceAs<GeoJsonSource>(SRC_USER)?.setGeoJson(userLocation.toFeatureCollection())
+    }
+
+    LaunchedEffect(style, routes) {
+        style?.getSourceAs<GeoJsonSource>(SRC_ROUTES)?.setGeoJson(routes.toRouteFeatures())
+    }
+
+    LaunchedEffect(style, destination) {
+        style?.getSourceAs<GeoJsonSource>(SRC_DESTINATION)?.setGeoJson(destination.toPointFeatures())
     }
 
     LaunchedEffect(map) {
@@ -173,12 +194,64 @@ fun SurveillanceMap(
         val m = map ?: return@LaunchedEffect
         val fix = userLocation ?: return@LaunchedEffect
         if (followUser) {
-            m.animateCamera(CameraUpdateFactory.newLatLng(MlLatLng(fix.location.latitude, fix.location.longitude)), 600)
+            val target = MlLatLng(fix.location.latitude, fix.location.longitude)
+            val update = followZoom?.let { CameraUpdateFactory.newLatLngZoom(target, it) } ?: CameraUpdateFactory.newLatLng(target)
+            m.animateCamera(update, 600)
         }
     }
 
     AndroidView(factory = { mapView }, modifier = modifier)
 }
+
+private fun addRouteLayers(style: Style) {
+    style.addSource(GeoJsonSource(SRC_ROUTES))
+    // Mørk kant under ruterne, så de kan ses på alle baggrunde.
+    style.addLayer(
+        LineLayer(LAYER_ROUTE_CASING, SRC_ROUTES).withProperties(
+            PropertyFactory.lineColor(android.graphics.Color.parseColor("#0E1116")),
+            PropertyFactory.lineWidth(Expression.sum(Expression.get(PROP_WIDTH), Expression.literal(3f))),
+            PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
+            PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
+        ),
+    )
+    style.addLayer(
+        LineLayer(LAYER_ROUTES, SRC_ROUTES).withProperties(
+            PropertyFactory.lineColor(Expression.toColor(Expression.get(PROP_COLOR))),
+            PropertyFactory.lineWidth(Expression.get(PROP_WIDTH)),
+            PropertyFactory.lineOpacity(Expression.get(PROP_OPACITY)),
+            PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
+            PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
+        ),
+    )
+    style.addSource(GeoJsonSource(SRC_DESTINATION))
+    style.addLayer(
+        CircleLayer(LAYER_DESTINATION, SRC_DESTINATION).withProperties(
+            PropertyFactory.circleRadius(10f),
+            PropertyFactory.circleColor(android.graphics.Color.WHITE),
+            PropertyFactory.circleStrokeColor(android.graphics.Color.parseColor("#0E1116")),
+            PropertyFactory.circleStrokeWidth(4f),
+        ),
+    )
+}
+
+private fun List<RouteLine>.toRouteFeatures(): FeatureCollection =
+    // Fremhævet rute sidst, så den tegnes øverst.
+    FeatureCollection.fromFeatures(
+        sortedBy { it.highlighted }.filter { it.coordinates.size >= 2 }.map { line ->
+            Feature.fromGeometry(
+                LineString.fromLngLats(line.coordinates.map { Point.fromLngLat(it.longitude, it.latitude) }),
+            ).apply {
+                addStringProperty(PROP_COLOR, String.format(java.util.Locale.ROOT, "#%06X", 0xFFFFFF and line.color.toArgb()))
+                addNumberProperty(PROP_WIDTH, if (line.highlighted) 7f else 4f)
+                addNumberProperty(PROP_OPACITY, if (line.highlighted) 1f else 0.6f)
+            }
+        },
+    )
+
+private fun LatLng?.toPointFeatures(): FeatureCollection =
+    FeatureCollection.fromFeatures(
+        listOfNotNull(this?.let { Feature.fromGeometry(Point.fromLngLat(it.longitude, it.latitude)) }),
+    )
 
 private fun addPointLayers(style: Style) {
     style.addSource(GeoJsonSource(SRC_POINTS))
@@ -253,3 +326,11 @@ private const val PROP_ID = "id"
 private const val PROP_ICON = "icon"
 private const val PROP_DIRECTION = "direction"
 private const val PROP_BEARING = "bearing"
+private const val SRC_ROUTES = "routes"
+private const val SRC_DESTINATION = "destination"
+private const val LAYER_ROUTES = "routes-line"
+private const val LAYER_ROUTE_CASING = "routes-casing"
+private const val LAYER_DESTINATION = "destination-dot"
+private const val PROP_COLOR = "color"
+private const val PROP_WIDTH = "width"
+private const val PROP_OPACITY = "opacity"

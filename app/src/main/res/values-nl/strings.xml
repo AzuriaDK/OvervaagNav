@@ -108,4 +108,41 @@
     <string name="notif_channel_service">Waarschuwingen op de achtergrond</string>
     <string name="notif_channel_alerts">Surveillancewaarschuwingen</string>
     <string name="notifications_denied">Meldingen staan uit. Waarschuwingen op de achtergrond zijn alleen hoorbaar.</string>
+
+    <!-- Rute og favoritter (1.6) -->
+    <string name="route_title">Route plannen</string>
+    <string name="route_search_hint">Straat, nummer, plaats</string>
+    <string name="route_search_unavailable">Adres zoeken is nog niet beschikbaar. Kies op de kaart, voer coördinaten in of gebruik een favoriet.</string>
+    <string name="route_no_results">Geen adressen gevonden</string>
+    <string name="route_pick_on_map">Kiezen op de kaart</string>
+    <string name="route_use_coordinates">Rijd naar %1$s</string>
+    <string name="route_map_pick_hint">Verschuif de kaart tot het kruis op je bestemming staat.</string>
+    <string name="route_map_pick_confirm">Deze plek kiezen</string>
+    <string name="route_planning">Routes berekenen…</string>
+    <string name="route_error">Kon de route niet berekenen.</string>
+    <string name="route_need_location">Je locatie is nodig om een route te berekenen. Sta locatietoegang toe en wacht op GPS.</string>
+    <string name="route_option_normal">Snelste route</string>
+    <string name="route_option_avoided">Om surveillance heen</string>
+    <string name="route_points_on_route">%1$d surveillancepunten onderweg</string>
+    <string name="route_extra">%1$s en %2$s langer</string>
+    <string name="route_same">Geen omweg nodig</string>
+    <string name="route_no_avoid_categories">Geen categorie staat op Vermijden, dus de routes zijn gelijk. Wijzig dit in Instellingen.</string>
+    <string name="route_start">Starten</string>
+    <string name="route_save_favorite">Opslaan als favoriet</string>
+    <string name="route_favorite_name">Naam</string>
+    <string name="route_favorite_saved">Opgeslagen als favoriet</string>
+    <string name="route_cancel">Annuleren</string>
+    <string name="route_save">Opslaan</string>
+    <string name="nav_end">Stoppen</string>
+    <string name="nav_off_route">Je bent van de route af</string>
+    <string name="nav_recalculate">Opnieuw berekenen</string>
+    <string name="nav_arrived">Je bent gearriveerd</string>
+    <string name="nav_remaining">%1$s · nog %2$s</string>
+    <string name="favorites_empty">Nog geen favorieten. Sla een bestemming op in de routeplanning met de ster.</string>
+    <string name="favorites_delete">Favoriet verwijderen</string>
+    <string name="favorites_deleted">Favoriet verwijderd</string>
+    <string name="time_minutes">%1$d min</string>
+    <string name="time_hours_minutes">%1$d u %2$d min</string>
+    <string name="distance_meters">%1$d m</string>
+    <string name="distance_km">%1$s km</string>
 </resources>

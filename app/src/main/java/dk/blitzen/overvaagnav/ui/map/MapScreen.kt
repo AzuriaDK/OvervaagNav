@@ -55,6 +55,8 @@ import dk.blitzen.overvaagnav.service.ProximityService
 @Composable
 fun MapScreen(
     onOpenSettings: () -> Unit,
+    onOpenRoute: () -> Unit,
+    onOpenFavorites: () -> Unit,
     viewModel: MapViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -144,8 +146,8 @@ fun MapScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 MapButton(Icons.Filled.Settings, R.string.nav_settings, onOpenSettings)
-                MapButton(Icons.Filled.Star, R.string.map_favorites, viewModel::comingSoon)
-                MapButton(Icons.Filled.Directions, R.string.map_route, viewModel::comingSoon)
+                MapButton(Icons.Filled.Star, R.string.map_favorites, onOpenFavorites)
+                MapButton(Icons.Filled.Directions, R.string.map_route, onOpenRoute)
                 MapButton(
                     icon = if (state.followUser) Icons.Filled.MyLocation else Icons.Outlined.LocationSearching,
                     label = R.string.map_center_me,

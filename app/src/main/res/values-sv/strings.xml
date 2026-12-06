@@ -108,4 +108,41 @@
     <string name="notif_channel_service">Varningar i bakgrunden</string>
     <string name="notif_channel_alerts">Övervakningsvarningar</string>
     <string name="notifications_denied">Aviseringar är avstängda. Varningar i bakgrunden ges bara som ljud.</string>
+
+    <!-- Rute og favoritter (1.6) -->
+    <string name="route_title">Planera rutt</string>
+    <string name="route_search_hint">Gata, nummer, ort</string>
+    <string name="route_search_unavailable">Adressökning är inte tillgänglig ännu. Välj på kartan, ange koordinater eller använd en favorit.</string>
+    <string name="route_no_results">Inga adresser hittades</string>
+    <string name="route_pick_on_map">Välj på kartan</string>
+    <string name="route_use_coordinates">Kör till %1$s</string>
+    <string name="route_map_pick_hint">Flytta kartan så att korset är på ditt mål.</string>
+    <string name="route_map_pick_confirm">Välj den här platsen</string>
+    <string name="route_planning">Beräknar rutter…</string>
+    <string name="route_error">Kunde inte beräkna rutten.</string>
+    <string name="route_need_location">Din position behövs för att beräkna en rutt. Tillåt platsåtkomst och vänta på GPS.</string>
+    <string name="route_option_normal">Snabbaste rutt</string>
+    <string name="route_option_avoided">Runt övervakning</string>
+    <string name="route_points_on_route">%1$d övervakningspunkter på vägen</string>
+    <string name="route_extra">%1$s och %2$s längre</string>
+    <string name="route_same">Ingen omväg behövs</string>
+    <string name="route_no_avoid_categories">Inga kategorier är satta till Undvik, så rutterna är likadana. Ändra det under Inställningar.</string>
+    <string name="route_start">Starta</string>
+    <string name="route_save_favorite">Spara som favorit</string>
+    <string name="route_favorite_name">Namn</string>
+    <string name="route_favorite_saved">Sparad som favorit</string>
+    <string name="route_cancel">Avbryt</string>
+    <string name="route_save">Spara</string>
+    <string name="nav_end">Avsluta</string>
+    <string name="nav_off_route">Du har lämnat rutten</string>
+    <string name="nav_recalculate">Beräkna igen</string>
+    <string name="nav_arrived">Du är framme</string>
+    <string name="nav_remaining">%1$s · %2$s kvar</string>
+    <string name="favorites_empty">Inga favoriter ännu. Spara ett mål från ruttplaneringen med stjärnan.</string>
+    <string name="favorites_delete">Radera favorit</string>
+    <string name="favorites_deleted">Favorit raderad</string>
+    <string name="time_minutes">%1$d min</string>
+    <string name="time_hours_minutes">%1$d tim %2$d min</string>
+    <string name="distance_meters">%1$d m</string>
+    <string name="distance_km">%1$s km</string>
 </resources>

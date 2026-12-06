@@ -46,6 +46,8 @@ interface RouteRepository {
         origin: LatLng,
         destination: LatLng,
         avoidCategories: Set<Category>,
+        /** Valhalla-sprogkode til instruktionerne, fx "da-DK". */
+        language: String? = null,
     ): AppResult<RoutePlan>
 }
 

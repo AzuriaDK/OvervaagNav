@@ -17,6 +17,7 @@ Nginx Proxy Manager, Proxy Host #30). Appen kalder kun `https://nav.blitzen.dk/`
 | [B5](#b5-photo_url-som-null-i-stedet-for-tom-streng) | `photo_url: null` i stedet for `""` | Lav | – | Åben |
 | [B6](#b6-svarskemaer-i-openapi) | Svarskemaer (`response_model`) i OpenAPI | Lav | – | Åben |
 | [B7](#b7-rate-limiting-på-skrivende-endpoints) | Rate limiting på indberetning og stemmer | Mellem | – | Åben |
+| [B8](#b8-rutevejledning-på-brugerens-sprog) | Rutevejledning på brugerens sprog (`language` → Valhalla) | Mellem | Trin 1.6 | Åben |
 
 Appen virker med backenden, som den er i dag, bortset fra adressesøgning (B1). Alle andre punkter er
 forbedringer, og appen håndterer allerede begge varianter, hvor det er relevant.
@@ -125,6 +126,31 @@ Alle svar står som "Successful Response" med tomt skema. Tilføj `response_mode
 Overvej en grænse pr. IP (fx med `slowapi` eller `limit_req` i NPM), fx 10 indberetninger i timen.
 Appen viser HTTP `429` som en almindelig serverfejl. Sig til, hvis der ønskes en særlig besked.
 
+## B8: Rutevejledning på brugerens sprog
+
+Fra trin 1.6 sender appen et ekstra felt i `POST /api/v1/route`:
+
+```json
+{ "origin": [55.67, 12.56], "destination": [56.16, 10.20], "avoid_categories": ["ANPR"],
+  "device_uuid": "…", "language": "da-DK" }
+```
+
+Værdier: `en-US`, `da-DK`, `de-DE`, `sv-SE`, `nb-NO`, `nl-NL`, `fr-FR`, `es-ES` (appens valgte sprog).
+FastAPI ignorerer i dag ukendte felter, så det virker allerede uden ændring, men instruktionerne
+(`maneuvers[].instruction`) kommer så på Valhallas standardsprog.
+
+**Rettelse:** tilføj `language: Optional[str] = None` til request-modellen, og send den videre til begge
+Valhalla-kald som `"directions_options": {"language": language or "en-US", "units": "kilometers"}`.
+Valhalla understøtter alle otte sprogkoder ovenfor.
+
+**Accepttest:**
+```bash
+curl -s -X POST https://nav.blitzen.dk/api/v1/route -H 'Content-Type: application/json' \
+  -d '{"origin":[55.676,12.568],"destination":[55.69,12.55],"avoid_categories":[],"device_uuid":"00000000-0000-4000-8000-000000000000","language":"da-DK"}' \
+  | jq -r '.normal_route.maneuvers[0].instruction'
+# Forventet: dansk tekst, fx "Kør mod nord på …"
+```
+
 ---
 
 ## Ændringslog
@@ -135,3 +161,4 @@ Appen viser HTTP `429` som en almindelig serverfejl. Sig til, hvis der ønskes e
 | 2026-12-06 | 1.3 | Ingen nye backend-krav (onboarding og indstillinger er rent lokale) |
 | 2026-12-06 | 1.4 | Ingen nye krav. Kortet bruger eksisterende `GET /points`, `POST /points/{id}/verify` (409 vises pænt) og `DELETE /points/my/{id}`. Kortfliser hentes fra OpenFreeMap, ikke fra backenden |
 | 2026-12-06 | 1.5 | Ingen nye krav. Nærhedsadvarsler henter punkter i en radius af ca. 5 km om brugeren via `GET /points` (højst hvert 5. minut, eller når brugeren har flyttet sig ca. 1,7 km) |
+| 2026-12-06 | 1.6 | Ruteplanlægning og adressesøgning bygget. **B1 er nu påkrævet** for adressesøgning (uden den viser appen en forklaring og tilbyder kort/koordinater/favoritter). Ny **B8**: appen sender `language` med rutekaldet |

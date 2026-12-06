@@ -4,15 +4,15 @@ package dk.blitzen.overvaagnav.domain.model
  * De 8 understøttede sprog. [nativeName] vises altid på sproget selv, så brugeren kan finde sit sprog
  * uanset hvilket sprog appen står på lige nu. Engelsk er fallback via `values/strings.xml`.
  */
-enum class AppLanguage(val tag: String, val nativeName: String) {
-    EN("en", "English"),
-    DA("da", "Dansk"),
-    DE("de", "Deutsch"),
-    SV("sv", "Svenska"),
-    NB("nb", "Norsk bokmål"),
-    NL("nl", "Nederlands"),
-    FR("fr", "Français"),
-    ES("es", "Español");
+enum class AppLanguage(val tag: String, val nativeName: String, val valhallaLanguage: String) {
+    EN("en", "English", "en-US"),
+    DA("da", "Dansk", "da-DK"),
+    DE("de", "Deutsch", "de-DE"),
+    SV("sv", "Svenska", "sv-SE"),
+    NB("nb", "Norsk bokmål", "nb-NO"),
+    NL("nl", "Nederlands", "nl-NL"),
+    FR("fr", "Français", "fr-FR"),
+    ES("es", "Español", "es-ES");
 
     companion object {
         fun fromTag(tag: String?): AppLanguage? {

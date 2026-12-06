@@ -82,6 +82,8 @@ data class RouteRequestDto(
     val destination: List<Double>,
     @SerialName("avoid_categories") val avoidCategories: List<String>,
     @SerialName("device_uuid") val deviceUuid: String,
+    /** Sprog til Valhallas instruktioner, fx "da-DK". Ignoreres af backenden indtil B8 er lavet. */
+    val language: String? = null,
 )
 
 @Serializable
