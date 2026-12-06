@@ -34,12 +34,16 @@ Forretningslogikken bor i `domain/`, `data/` og `location/`, så den kan genbrug
 
 CI (GitHub Actions) kører tests, build og lint på hver PR og uploader debug-APK'en som artifact.
 
+- **Installation og test på telefon:** [docs/TESTING.md](docs/TESTING.md)
+- **Ændringer, appen har brug for i backenden:** [docs/BACKEND_CHANGES.md](docs/BACKEND_CHANGES.md)
+- **Noter til AI-agenter:** [AGENTS.md](AGENTS.md)
+
 ## Fase 1 – status
 
 - [x] 1.1 Fundament: projekt, mørkt tema, 8 sprog med per-app-sprogvalg, Hilt, navigation, `device_uuid`
-- [ ] 1.2 Datalag: API-klient, repositories, fejlhåndtering
+- [x] 1.2 Datalag: API-klient, repositories, fejlhåndtering
 - [ ] 1.3 Onboarding og indstillinger
 - [ ] 1.4 Hovedkort (MapLibre)
 - [ ] 1.5 Nærhedsadvarsler
-- [ ] 1.6 Ruteplanlægning og favoritter
+- [ ] 1.6 Ruteplanlægning, adressesøgning og favoritter (kræver backend-endpoint, se [docs/backend/geocode.md](docs/backend/geocode.md))
 - [ ] 1.7 Indberetning med foto og EXIF-tjek

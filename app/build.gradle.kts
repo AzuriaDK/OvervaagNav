@@ -25,7 +25,22 @@ android {
         resourceConfigurations += listOf("en", "da", "de", "sv", "nb", "nl", "fr", "es")
     }
 
+    // Fælles debug-nøgle i repoet (standard Android-debugkodeord, ingen hemmelighed). Så har alle
+    // debug-APK'er – lokale og fra CI – samme signatur og kan opdateres uden afinstallation,
+    // hvilket bevarer device_uuid og indstillinger på testtelefonen.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
