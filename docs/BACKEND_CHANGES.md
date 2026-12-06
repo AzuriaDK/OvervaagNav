@@ -174,16 +174,16 @@ curl -s -o /dev/null -w "%{http_code}\n" -F category=CCTV -F latitude=55.676 -F 
 # Forventet: ikke 413
 ```
 
-Se også spørgsmålet om EXIF under [Åbne beslutninger](#åbne-beslutninger).
+Se også beslutningen om EXIF under [Beslutninger](#beslutninger).
 
-## Åbne beslutninger
+## Beslutninger
 
-**EXIF på fotos (trin 1.7).** Appen kan enten
-1. sende originalen, så backenden laver 50 m-tjekket og fjerner EXIF (som briefen, **standard nu**), eller
-2. fjerne al metadata på telefonen før upload (mere privat, mindre upload, men backenden kan ikke længere
-   verificere fotoets position; appen viser stadig sit eget 50 m-tjek for brugeren).
+**EXIF på fotos (besluttet 2026-12-06):** appen sender originalfotoet med EXIF, så backenden kan lave
+50 m-tjekket til verificering. Backenden **skal** derefter fjerne al EXIF, før fotoet gemmes eller
+serveres under `photo_url`. Appen fortæller brugeren dette. (`PhotoStore.STRIP_EXIF_ON_DEVICE = false`.)
 
-Skift i `PhotoStore.STRIP_EXIF_ON_DEVICE`. Ved valg 2 bør backenden ikke længere kræve EXIF for verificering.
+**Accepttest:** indberet et punkt med et kamerafoto med GPS, hent fotoet via `photo_url`, og tjek at
+`exiftool billede.jpg | grep -i gps` ikke finder noget.
 
 ---
 
@@ -196,4 +196,4 @@ Skift i `PhotoStore.STRIP_EXIF_ON_DEVICE`. Ved valg 2 bør backenden ikke længe
 | 2026-12-06 | 1.4 | Ingen nye krav. Kortet bruger eksisterende `GET /points`, `POST /points/{id}/verify` (409 vises pænt) og `DELETE /points/my/{id}`. Kortfliser hentes fra OpenFreeMap, ikke fra backenden |
 | 2026-12-06 | 1.5 | Ingen nye krav. Nærhedsadvarsler henter punkter i en radius af ca. 5 km om brugeren via `GET /points` (højst hvert 5. minut, eller når brugeren har flyttet sig ca. 1,7 km) |
 | 2026-12-06 | 1.6 | Ruteplanlægning og adressesøgning bygget. **B1 er nu påkrævet** for adressesøgning (uden den viser appen en forklaring og tilbyder kort/koordinater/favoritter). Ny **B8**: appen sender `language` med rutekaldet |
-| 2026-12-06 | 1.7 | Indberetning bygget mod eksisterende `POST /points` (multipart). Ny **B9** (uploadgrænse i NPM) og åben beslutning om EXIF |
+| 2026-12-06 | 1.7 | Indberetning bygget mod eksisterende `POST /points` (multipart). Ny **B9** (uploadgrænse i NPM). EXIF besluttet: sendes til backenden, der verificerer og derefter fjerner det |
