@@ -1,0 +1,134 @@
+# Ændringer i backenden
+
+Samlet liste over alt, appen har brug for, eller som bør rettes i backenden på `nav.blitzen.dk`.
+Listen holdes opdateret for hvert trin i appen. Backenden opdateres af Antigravity.
+
+Backenden ligger på Unraid under `/mnt/user/appdata/overvaag-nav/` (FastAPI i `api/`, eksponeret via
+Nginx Proxy Manager, Proxy Host #30). Appen kalder kun `https://nav.blitzen.dk/`.
+
+## Overblik
+
+| ID | Hvad | Prioritet | Kræves af appen fra | Status |
+|---|---|---|---|---|
+| [B1](#b1-adressesøgning-get-apiv1geocode) | Nyt endpoint til adressesøgning | **Påkrævet** | Trin 1.6 | Åben |
+| [B2](#b2-luk-metrics-og-events-for-internettet) | Luk `/metrics`, `/api/v1/metrics_internal` og `/api/v1/events` for internettet | **Sikkerhed, høj** | – | Åben |
+| [B3](#b3-admin-token-kun-i-header-og-admin-kun-fra-lan) | Admin-token kun i header og admin kun fra LAN | Sikkerhed, mellem | – | Åben |
+| [B4](#b4-device_uuid-i-adgangslogs) | `device_uuid` i proxyens adgangslogs | Privatliv, mellem | – | Åben |
+| [B5](#b5-photo_url-som-null-i-stedet-for-tom-streng) | `photo_url: null` i stedet for `""` | Lav | – | Åben |
+| [B6](#b6-svarskemaer-i-openapi) | Svarskemaer (`response_model`) i OpenAPI | Lav | – | Åben |
+| [B7](#b7-rate-limiting-på-skrivende-endpoints) | Rate limiting på indberetning og stemmer | Mellem | – | Åben |
+
+Appen virker med backenden, som den er i dag, bortset fra adressesøgning (B1). Alle andre punkter er
+forbedringer, og appen håndterer allerede begge varianter, hvor det er relevant.
+
+---
+
+## B1: Adressesøgning (`GET /api/v1/geocode`)
+
+**Påkrævet før trin 1.6.** Uden endpointet viser appen "søgning ikke tilgængelig", og brugeren kan kun
+vælge destination på kortet, med koordinater eller fra favoritter.
+
+Fuld kontrakt, færdig kode og installationsvejledning: [`docs/backend/geocode.md`](backend/geocode.md)
+og [`docs/backend/geocode.py`](backend/geocode.py).
+
+Kort fortalt:
+1. Kopiér `geocode.py` til `api/`, tilføj `httpx` til requirements.
+2. `app.include_router(geocode_router)` i FastAPI-appen. Genstart `overvaag_api`.
+
+**Accepttest:**
+```bash
+curl -s "https://nav.blitzen.dk/api/v1/geocode?q=Vesterbrogade%201%20K%C3%B8benhavn" | jq '.[0]'
+# Forventet: objekt med label, street, housenumber, postcode, city, latitude, longitude
+curl -s -o /dev/null -w "%{http_code}\n" "https://nav.blitzen.dk/api/v1/geocode?q=ab"
+# Forventet: 422 (under 3 tegn)
+```
+
+## B2: Luk metrics og events for internettet
+
+OpenAPI-spec'en viser `/metrics`, `/api/v1/metrics_internal` og `/api/v1/events` uden krav om token.
+Bag proxyen er de derfor sandsynligvis offentlige. `/api/v1/events` er en audit-log og kan indeholde
+`device_uuid` og handlinger, og det ville gå imod appens løfte om privatliv.
+
+**Rettelse** (enten/eller):
+- **I Nginx Proxy Manager** (Proxy Host #30 → *Custom locations* eller *Advanced*):
+  ```nginx
+  location ~ ^/(metrics|api/v1/metrics_internal|api/v1/events) {
+      allow 172.16.0.0/12;
+      allow 192.168.0.0/16;
+      allow 10.0.0.0/8;
+      deny all;
+      proxy_pass http://172.16.10.49:8088;
+  }
+  ```
+- **Eller i FastAPI:** kræv `x-admin-token` på `/api/v1/events`, og flyt metrics til en port, der
+  ikke er proxyet.
+
+Prometheus/VictoriaMetrics kan stadig skrabe direkte på `http://172.16.10.49:8088/metrics` fra LAN.
+
+**Accepttest** (fra en maskine uden for LAN, fx mobildata):
+```bash
+for p in metrics api/v1/metrics_internal api/v1/events; do
+  curl -s -o /dev/null -w "$p %{http_code}\n" "https://nav.blitzen.dk/$p"
+done
+# Forventet: 403 (eller 401) for alle tre
+```
+
+## B3: Admin-token kun i header og admin kun fra LAN
+
+Admin-endpoints tager imod token både som header `x-admin-token` og som query `?token=`. En token i
+URL'en ender i proxyens adgangslogs, i browserhistorik og i Referer-headers.
+
+**Rettelse:**
+1. Fjern `token` som query-parameter i FastAPI, og accepter kun `x-admin-token`.
+   Opdatér web-admin-panelet (`/admin/`) til at sende headeren.
+2. Anbefalet: begræns `/admin/` og `/api/v1/admin/` til LAN/VPN i NPM med samme `allow`/`deny` som i B2.
+   Appen bruger ingen admin-endpoints.
+
+**Accepttest:**
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" "https://nav.blitzen.dk/api/v1/admin/devices?token=$ADMIN_TOKEN"
+# Forventet: 401/403 (query-token afvises)
+```
+
+## B4: `device_uuid` i adgangslogs
+
+Appen sender `device_uuid` som query-parameter på GET-kald, fordi API'et kræver det (fx
+`/api/v1/points?...&device_uuid=…`). Nginx logger hele URL'en, så adgangsloggen kobler IP-adresse og
+`device_uuid` sammen.
+
+**Rettelse** (vælg én):
+- **Hurtigst:** slå adgangslog fra for `/api/` i NPM (`access_log off;` i en custom location), eller
+  brug et logformat uden query-string.
+- **På sigt:** lad backenden også acceptere headeren `X-Device-UUID` på alle endpoints. Sig til, når
+  det er på plads, så skifter appen over (en lille ændring i `OvervaagNavApi.kt`).
+
+## B5: `photo_url` som `null` i stedet for tom streng
+
+Produktions-API'et returnerer `"photo_url": ""` for punkter uden foto. Appen behandler `""` og `null`
+ens, så det er kun kosmetisk, men `null` er mere korrekt. Relative stier (`/uploads/x.jpg`) og
+absolutte URL'er virker begge i appen.
+
+## B6: Svarskemaer i OpenAPI
+
+Alle svar står som "Successful Response" med tomt skema. Tilføj `response_model=` på endpoints, så
+`/docs` beskriver formaterne, og ændringer kan opdages. Særligt uklare i dag:
+- `POST /api/v1/points` (201): hvad returneres? Appen ignorerer i dag svaret.
+- `POST /api/v1/favorites` (201): returneres det nye `id`? Appen henter listen igen efter oprettelse.
+- `GET /api/v1/points/my`: returnerer en almindelig liste. Hvilke felter har elementerne?
+  Appen accepterer både GeoJSON-features og flade objekter med `latitude`/`longitude`.
+- `GET /api/v1/favorites`: appen forventer `[{id, name, latitude, longitude, avoid_preference}]`.
+
+## B7: Rate limiting på skrivende endpoints
+
+`POST /api/v1/points` og `POST /api/v1/points/{id}/verify` kan kaldes uden begrænsning. Et nyt
+`device_uuid` er gratis, så nogen kan oprette mange enheder og spamme punkter eller stemmer.
+Overvej en grænse pr. IP (fx med `slowapi` eller `limit_req` i NPM), fx 10 indberetninger i timen.
+Appen viser HTTP `429` som en almindelig serverfejl. Sig til, hvis der ønskes en særlig besked.
+
+---
+
+## Ændringslog
+
+| Dato | Appens trin | Ændring i dette dokument |
+|---|---|---|
+| 2026-12-06 | 1.2 | Oprettet med B1–B7 |

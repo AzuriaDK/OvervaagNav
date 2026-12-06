@@ -34,6 +34,10 @@ Forretningslogikken bor i `domain/`, `data/` og `location/`, så den kan genbrug
 
 CI (GitHub Actions) kører tests, build og lint på hver PR og uploader debug-APK'en som artifact.
 
+- **Installation og test på telefon:** [docs/TESTING.md](docs/TESTING.md)
+- **Ændringer, appen har brug for i backenden:** [docs/BACKEND_CHANGES.md](docs/BACKEND_CHANGES.md)
+- **Noter til AI-agenter:** [AGENTS.md](AGENTS.md)
+
 ## Fase 1 – status
 
 - [x] 1.1 Fundament: projekt, mørkt tema, 8 sprog med per-app-sprogvalg, Hilt, navigation, `device_uuid`
