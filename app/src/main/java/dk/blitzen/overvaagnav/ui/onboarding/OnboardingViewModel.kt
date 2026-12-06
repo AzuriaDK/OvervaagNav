@@ -47,11 +47,21 @@ class OnboardingViewModel @Inject constructor(
     private val _state = MutableStateFlow(OnboardingUiState(language = languageRepository.current()))
     val state: StateFlow<OnboardingUiState> = _state.asStateFlow()
 
+    // Hvad brugeren selv har ændret. De indlæste værdier må ikke overskrive disse valg.
+    private var regionEdited = false
+    private val editedCategories = mutableSetOf<Category>()
+
     init {
         // Udfyld med nuværende valg, så "Vis introduktion igen" starter fra brugerens indstillinger.
+        // Alt tilgås på main-tråden (viewModelScope), så der er ingen samtidighed mellem felterne.
         viewModelScope.launch {
             val current = settingsRepository.settings.first()
-            _state.update { it.copy(region = current.mapRegion, rules = current.rules) }
+            _state.update { s ->
+                s.copy(
+                    region = if (regionEdited) s.region else current.mapRegion,
+                    rules = current.rules + s.rules.filterKeys { it in editedCategories },
+                )
+            }
         }
     }
 
@@ -69,9 +79,15 @@ class OnboardingViewModel @Inject constructor(
         languageRepository.set(language)
     }
 
-    fun selectRegion(region: MapRegion) = _state.update { it.copy(region = region) }
+    fun selectRegion(region: MapRegion) {
+        regionEdited = true
+        _state.update { it.copy(region = region) }
+    }
 
-    fun setRule(category: Category, rule: Rule) = _state.update { it.copy(rules = it.rules + (category to rule)) }
+    fun setRule(category: Category, rule: Rule) {
+        editedCategories += category
+        _state.update { it.copy(rules = it.rules + (category to rule)) }
+    }
 
     fun finish() {
         val s = _state.value

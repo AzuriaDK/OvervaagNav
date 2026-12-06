@@ -13,7 +13,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -42,7 +42,7 @@ class OnboardingViewModelTest {
 
     @Before
     fun setUp() {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
+        Dispatchers.setMain(StandardTestDispatcher())
         storeScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
         val store = PreferenceDataStoreFactory.create(scope = storeScope) { java.io.File(tmp.root, "test.preferences_pb") }
         settings = DataStoreSettingsRepository(store)
@@ -82,6 +82,20 @@ class OnboardingViewModelTest {
         assertEquals(Rule.SHOW_ONLY, saved.ruleFor(Category.ACOUSTIC))
         assertEquals(Rule.ALERT, saved.ruleFor(Category.CCTV))
         assertEquals(setOf(Category.ANPR), saved.avoidCategories)
+    }
+
+    @Test
+    fun `rerun prefills stored choices without overwriting new edits`() = runTest {
+        settings.completeOnboarding(
+            rules = mapOf(Category.CCTV to Rule.AVOID, Category.WIFI_BT to Rule.SHOW_ONLY),
+            region = MapRegion.EUROPE,
+        )
+        val vm = OnboardingViewModel(settings, language)
+        vm.setRule(Category.CCTV, Rule.ALERT) // brugeren når at ændre, før indlæsningen er færdig
+
+        val loaded = vm.state.first { it.region == MapRegion.EUROPE }
+        assertEquals(Rule.ALERT, loaded.rules[Category.CCTV]) // brugerens valg bevaret
+        assertEquals(Rule.SHOW_ONLY, loaded.rules[Category.WIFI_BT]) // gemt valg indlæst
     }
 
     @Test
