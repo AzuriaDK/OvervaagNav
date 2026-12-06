@@ -26,4 +26,43 @@
     <string name="status_pending">Ausstehend</string>
     <string name="status_verified">Bestätigt</string>
     <string name="status_disputed">Bestritten</string>
+
+    <string name="onboarding_next">Weiter</string>
+    <string name="onboarding_finish">Los geht\'s</string>
+    <string name="onboarding_step">Schritt %1$d von %2$d</string>
+    <string name="onboarding_welcome_title">Willkommen bei OvervaagNav</string>
+    <string name="onboarding_welcome_body">Überwachungstechnik sehen, melden und umfahren. Kein Konto und kein Tracking.</string>
+    <string name="onboarding_choose_language">Sprache wählen</string>
+    <string name="onboarding_region_title">Kartenbereich</string>
+    <string name="onboarding_region_body">Wo nutzt du die App hauptsächlich? Die Karte lässt sich jederzeit frei verschieben.</string>
+    <string name="onboarding_region_note">Überwachungspunkte werden derzeit für Dänemark gesammelt.</string>
+    <string name="region_denmark">Dänemark</string>
+    <string name="region_nordic">Nordische Länder</string>
+    <string name="region_europe">Europa</string>
+    <string name="onboarding_rules_title">Was soll die App tun?</string>
+    <string name="onboarding_rules_body">Wähle für jede Art von Technik. Du kannst das später in den Einstellungen ändern.</string>
+    <string name="rule_show_only_desc">Nur auf der Karte anzeigen</string>
+    <string name="rule_alert_desc">Warnen, wenn du dich näherst</string>
+    <string name="rule_avoid_desc">Warnen und umfahren</string>
+    <string name="onboarding_location_title">Dein Standort</string>
+    <string name="onboarding_location_body">Dein Standort wird genutzt, um dich auf der Karte zu zeigen, vor Technik in der Nähe zu warnen und Routen zu planen. Er bleibt auf dem Telefon: Der Server erhält nur den sichtbaren Kartenausschnitt beim Laden der Punkte sowie Start und Ziel, wenn du eine Route planst.</string>
+    <string name="location_grant">Standortzugriff erlauben</string>
+    <string name="location_status_precise">Genauer Standort erlaubt</string>
+    <string name="location_status_approximate">Nur ungefährer Standort erlaubt. Warnungen können ungenau sein.</string>
+    <string name="location_status_denied">Kein Standortzugriff. Karte und Routen funktionieren, aber ohne Warnungen.</string>
+    <string name="location_open_settings">App-Einstellungen öffnen</string>
+
+    <string name="settings_alerts">Warnungen</string>
+    <string name="settings_alert_distance">Warnabstand: %1$d m</string>
+    <string name="settings_sound">Akustische Warnung</string>
+    <string name="settings_sound_desc">Sprachansage oder Ton bei einer Warnung</string>
+    <string name="settings_alert_mode">Wann soll gewarnt werden?</string>
+    <string name="alert_mode_foreground">Nur wenn die App geöffnet ist</string>
+    <string name="alert_mode_foreground_desc">Der Standort wird nur genutzt, solange die App auf dem Bildschirm ist.</string>
+    <string name="alert_mode_background">Auch im Hintergrund</string>
+    <string name="alert_mode_background_desc">Warnt auch bei ausgeschaltetem Bildschirm. Zeigt eine dauerhafte Benachrichtigung und braucht ständigen Standortzugriff.</string>
+    <string name="settings_map_region">Kartenbereich</string>
+    <string name="settings_location">Standort</string>
+    <string name="settings_about">Datenschutz</string>
+    <string name="settings_rerun_onboarding">Einführung erneut anzeigen</string>
 </resources>

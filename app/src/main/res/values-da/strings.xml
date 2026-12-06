@@ -26,4 +26,43 @@
     <string name="status_pending">Afventer</string>
     <string name="status_verified">Bekræftet</string>
     <string name="status_disputed">Bestridt</string>
+
+    <string name="onboarding_next">Næste</string>
+    <string name="onboarding_finish">Kom i gang</string>
+    <string name="onboarding_step">Trin %1$d af %2$d</string>
+    <string name="onboarding_welcome_title">Velkommen til OvervaagNav</string>
+    <string name="onboarding_welcome_body">Se, indberet og kør uden om overvågningsudstyr. Ingen konto og ingen sporing.</string>
+    <string name="onboarding_choose_language">Vælg sprog</string>
+    <string name="onboarding_region_title">Kortområde</string>
+    <string name="onboarding_region_body">Hvor vil du primært bruge appen? Kortet kan altid flyttes frit.</string>
+    <string name="onboarding_region_note">Overvågningspunkter indsamles indtil videre for Danmark.</string>
+    <string name="region_denmark">Danmark</string>
+    <string name="region_nordic">Norden</string>
+    <string name="region_europe">Europa</string>
+    <string name="onboarding_rules_title">Hvad skal appen gøre?</string>
+    <string name="onboarding_rules_body">Vælg for hver type udstyr. Du kan ændre det senere under Indstillinger.</string>
+    <string name="rule_show_only_desc">Vis kun på kortet</string>
+    <string name="rule_alert_desc">Advar, når du nærmer dig</string>
+    <string name="rule_avoid_desc">Advar og kør uden om</string>
+    <string name="onboarding_location_title">Din position</string>
+    <string name="onboarding_location_body">Din position bruges til at vise dig på kortet, advare dig nær udstyr og planlægge ruter. Den bliver på telefonen: serveren får kun det synlige kortudsnit, når punkter hentes, og start og mål, når du planlægger en rute.</string>
+    <string name="location_grant">Giv adgang til position</string>
+    <string name="location_status_precise">Præcis position er tilladt</string>
+    <string name="location_status_approximate">Kun omtrentlig position er tilladt. Advarsler kan blive upræcise.</string>
+    <string name="location_status_denied">Ingen adgang til position. Kort og ruter virker, men uden advarsler.</string>
+    <string name="location_open_settings">Åbn appens indstillinger</string>
+
+    <string name="settings_alerts">Advarsler</string>
+    <string name="settings_alert_distance">Advarselsafstand: %1$d m</string>
+    <string name="settings_sound">Lydadvarsel</string>
+    <string name="settings_sound_desc">Talebesked eller lyd, når der advares</string>
+    <string name="settings_alert_mode">Hvornår skal der advares?</string>
+    <string name="alert_mode_foreground">Kun når appen er åben</string>
+    <string name="alert_mode_foreground_desc">Positionen bruges kun, mens appen er på skærmen.</string>
+    <string name="alert_mode_background">Også i baggrunden</string>
+    <string name="alert_mode_background_desc">Advarer også med skærmen slukket. Viser en fast notifikation og kræver adgang til position hele tiden.</string>
+    <string name="settings_map_region">Kortområde</string>
+    <string name="settings_location">Position</string>
+    <string name="settings_about">Privatliv</string>
+    <string name="settings_rerun_onboarding">Vis introduktion igen</string>
 </resources>

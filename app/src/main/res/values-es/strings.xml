@@ -26,4 +26,43 @@
     <string name="status_pending">Pendiente</string>
     <string name="status_verified">Verificado</string>
     <string name="status_disputed">Disputado</string>
+
+    <string name="onboarding_next">Siguiente</string>
+    <string name="onboarding_finish">Empezar</string>
+    <string name="onboarding_step">Paso %1$d de %2$d</string>
+    <string name="onboarding_welcome_title">Bienvenido a OvervaagNav</string>
+    <string name="onboarding_welcome_body">Ve, informa y evita los equipos de vigilancia. Sin cuenta y sin rastreo.</string>
+    <string name="onboarding_choose_language">Elige idioma</string>
+    <string name="onboarding_region_title">Zona del mapa</string>
+    <string name="onboarding_region_body">¿Dónde usarás principalmente la app? El mapa siempre se puede mover libremente.</string>
+    <string name="onboarding_region_note">Por ahora los puntos de vigilancia se recopilan para Dinamarca.</string>
+    <string name="region_denmark">Dinamarca</string>
+    <string name="region_nordic">Países nórdicos</string>
+    <string name="region_europe">Europa</string>
+    <string name="onboarding_rules_title">¿Qué debe hacer la app?</string>
+    <string name="onboarding_rules_body">Elige para cada tipo de equipo. Puedes cambiarlo más tarde en Ajustes.</string>
+    <string name="rule_show_only_desc">Mostrar solo en el mapa</string>
+    <string name="rule_alert_desc">Avisar al acercarte</string>
+    <string name="rule_avoid_desc">Avisar y rodearlo</string>
+    <string name="onboarding_location_title">Tu ubicación</string>
+    <string name="onboarding_location_body">Tu ubicación se usa para mostrarte en el mapa, avisarte cerca de equipos y planificar rutas. Se queda en el teléfono: el servidor solo recibe la zona visible del mapa al cargar puntos, y el origen y el destino cuando planificas una ruta.</string>
+    <string name="location_grant">Permitir acceso a la ubicación</string>
+    <string name="location_status_precise">Ubicación precisa permitida</string>
+    <string name="location_status_approximate">Solo se permite la ubicación aproximada. Los avisos pueden ser imprecisos.</string>
+    <string name="location_status_denied">Sin acceso a la ubicación. El mapa y las rutas funcionan, pero sin avisos.</string>
+    <string name="location_open_settings">Abrir ajustes de la app</string>
+
+    <string name="settings_alerts">Avisos</string>
+    <string name="settings_alert_distance">Distancia de aviso: %1$d m</string>
+    <string name="settings_sound">Aviso sonoro</string>
+    <string name="settings_sound_desc">Mensaje hablado o sonido al avisar</string>
+    <string name="settings_alert_mode">¿Cuándo debe avisar la app?</string>
+    <string name="alert_mode_foreground">Solo con la app abierta</string>
+    <string name="alert_mode_foreground_desc">La ubicación solo se usa mientras la app está en pantalla.</string>
+    <string name="alert_mode_background">También en segundo plano</string>
+    <string name="alert_mode_background_desc">Avisa incluso con la pantalla apagada. Muestra una notificación fija y necesita acceso a la ubicación en todo momento.</string>
+    <string name="settings_map_region">Zona del mapa</string>
+    <string name="settings_location">Ubicación</string>
+    <string name="settings_about">Privacidad</string>
+    <string name="settings_rerun_onboarding">Ver la introducción de nuevo</string>
 </resources>

@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import dk.blitzen.overvaagnav.domain.model.AlertMode
 import dk.blitzen.overvaagnav.domain.model.Category
+import dk.blitzen.overvaagnav.domain.model.MapRegion
 import dk.blitzen.overvaagnav.domain.model.Rule
 import dk.blitzen.overvaagnav.domain.model.UserSettings
 import dk.blitzen.overvaagnav.domain.repository.SettingsRepository
@@ -51,6 +52,18 @@ class DataStoreSettingsRepository @Inject constructor(
         dataStore.edit { it[KEY_ALERT_MODE] = mode.name }
     }
 
+    override suspend fun setMapRegion(region: MapRegion) {
+        dataStore.edit { it[KEY_MAP_REGION] = region.name }
+    }
+
+    override suspend fun completeOnboarding(rules: Map<Category, Rule>, region: MapRegion) {
+        dataStore.edit { prefs ->
+            rules.forEach { (category, rule) -> prefs[ruleKey(category)] = rule.name }
+            prefs[KEY_MAP_REGION] = region.name
+            prefs[KEY_ONBOARDING_DONE] = true
+        }
+    }
+
     private fun Preferences.toSettings(): UserSettings {
         val defaults = UserSettings()
         return UserSettings(
@@ -64,6 +77,8 @@ class DataStoreSettingsRepository @Inject constructor(
             soundEnabled = this[KEY_SOUND] ?: defaults.soundEnabled,
             alertMode = this[KEY_ALERT_MODE]?.let { stored -> AlertMode.entries.firstOrNull { it.name == stored } }
                 ?: defaults.alertMode,
+            mapRegion = this[KEY_MAP_REGION]?.let { stored -> MapRegion.entries.firstOrNull { it.name == stored } }
+                ?: defaults.mapRegion,
         )
     }
 
@@ -72,6 +87,7 @@ class DataStoreSettingsRepository @Inject constructor(
         val KEY_ALERT_DISTANCE = intPreferencesKey("alert_distance_m")
         val KEY_SOUND = booleanPreferencesKey("sound_enabled")
         val KEY_ALERT_MODE = stringPreferencesKey("alert_mode")
+        val KEY_MAP_REGION = stringPreferencesKey("map_region")
 
         fun ruleKey(category: Category) = stringPreferencesKey("rule_${category.apiValue}")
     }

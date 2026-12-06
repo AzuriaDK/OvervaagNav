@@ -8,6 +8,7 @@ data class UserSettings(
     val soundEnabled: Boolean = true,
     /** Hvornår nærhedsadvarsler er aktive. Brugeren vælger selv (se [AlertMode]). */
     val alertMode: AlertMode = AlertMode.FOREGROUND_ONLY,
+    val mapRegion: MapRegion = MapRegion.DENMARK,
 ) {
     fun ruleFor(category: Category): Rule = rules[category] ?: Rule.DEFAULT
 
@@ -17,6 +18,7 @@ data class UserSettings(
     companion object {
         const val DEFAULT_ALERT_DISTANCE_M = 300
         val ALERT_DISTANCE_RANGE_M = 100..1000
+        const val ALERT_DISTANCE_STEP_M = 50
     }
 }
 

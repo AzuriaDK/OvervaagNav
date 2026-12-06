@@ -26,4 +26,43 @@
     <string name="status_pending">In behandeling</string>
     <string name="status_verified">Bevestigd</string>
     <string name="status_disputed">Betwist</string>
+
+    <string name="onboarding_next">Volgende</string>
+    <string name="onboarding_finish">Aan de slag</string>
+    <string name="onboarding_step">Stap %1$d van %2$d</string>
+    <string name="onboarding_welcome_title">Welkom bij OvervaagNav</string>
+    <string name="onboarding_welcome_body">Bekijk, meld en rijd om surveillance-apparatuur heen. Geen account en geen tracking.</string>
+    <string name="onboarding_choose_language">Kies taal</string>
+    <string name="onboarding_region_title">Kaartgebied</string>
+    <string name="onboarding_region_body">Waar gebruik je de app vooral? De kaart kan altijd vrij worden verschoven.</string>
+    <string name="onboarding_region_note">Surveillancepunten worden voorlopig voor Denemarken verzameld.</string>
+    <string name="region_denmark">Denemarken</string>
+    <string name="region_nordic">Noordse landen</string>
+    <string name="region_europe">Europa</string>
+    <string name="onboarding_rules_title">Wat moet de app doen?</string>
+    <string name="onboarding_rules_body">Kies per type apparatuur. Je kunt dit later wijzigen in Instellingen.</string>
+    <string name="rule_show_only_desc">Alleen op de kaart tonen</string>
+    <string name="rule_alert_desc">Waarschuwen als je in de buurt komt</string>
+    <string name="rule_avoid_desc">Waarschuwen en eromheen rijden</string>
+    <string name="onboarding_location_title">Je locatie</string>
+    <string name="onboarding_location_body">Je locatie wordt gebruikt om je op de kaart te tonen, je te waarschuwen bij apparatuur in de buurt en routes te plannen. Ze blijft op de telefoon: de server ontvangt alleen het zichtbare kaartgebied bij het laden van punten, en start en bestemming als je een route plant.</string>
+    <string name="location_grant">Locatietoegang toestaan</string>
+    <string name="location_status_precise">Precieze locatie toegestaan</string>
+    <string name="location_status_approximate">Alleen bij benadering toegestaan. Waarschuwingen kunnen onnauwkeurig zijn.</string>
+    <string name="location_status_denied">Geen locatietoegang. Kaart en routes werken, maar zonder waarschuwingen.</string>
+    <string name="location_open_settings">App-instellingen openen</string>
+
+    <string name="settings_alerts">Waarschuwingen</string>
+    <string name="settings_alert_distance">Waarschuwingsafstand: %1$d m</string>
+    <string name="settings_sound">Geluidswaarschuwing</string>
+    <string name="settings_sound_desc">Gesproken bericht of geluid bij een waarschuwing</string>
+    <string name="settings_alert_mode">Wanneer moet de app waarschuwen?</string>
+    <string name="alert_mode_foreground">Alleen als de app open is</string>
+    <string name="alert_mode_foreground_desc">De locatie wordt alleen gebruikt zolang de app op het scherm staat.</string>
+    <string name="alert_mode_background">Ook op de achtergrond</string>
+    <string name="alert_mode_background_desc">Waarschuwt ook met het scherm uit. Toont een vaste melding en heeft altijd locatietoegang nodig.</string>
+    <string name="settings_map_region">Kaartgebied</string>
+    <string name="settings_location">Locatie</string>
+    <string name="settings_about">Privacy</string>
+    <string name="settings_rerun_onboarding">Introductie opnieuw tonen</string>
 </resources>

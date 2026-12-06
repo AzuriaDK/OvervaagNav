@@ -26,4 +26,43 @@
     <string name="status_pending">En attente</string>
     <string name="status_verified">Vérifié</string>
     <string name="status_disputed">Contesté</string>
+
+    <string name="onboarding_next">Suivant</string>
+    <string name="onboarding_finish">Commencer</string>
+    <string name="onboarding_step">Étape %1$d sur %2$d</string>
+    <string name="onboarding_welcome_title">Bienvenue dans OvervaagNav</string>
+    <string name="onboarding_welcome_body">Voyez, signalez et contournez les équipements de surveillance. Aucun compte et aucun pistage.</string>
+    <string name="onboarding_choose_language">Choisir la langue</string>
+    <string name="onboarding_region_title">Zone de la carte</string>
+    <string name="onboarding_region_body">Où utiliserez-vous principalement l\'application ? La carte peut toujours être déplacée librement.</string>
+    <string name="onboarding_region_note">Les points de surveillance sont pour l\'instant collectés pour le Danemark.</string>
+    <string name="region_denmark">Danemark</string>
+    <string name="region_nordic">Pays nordiques</string>
+    <string name="region_europe">Europe</string>
+    <string name="onboarding_rules_title">Que doit faire l\'application ?</string>
+    <string name="onboarding_rules_body">Choisissez pour chaque type d\'équipement. Vous pourrez le modifier plus tard dans les Paramètres.</string>
+    <string name="rule_show_only_desc">Afficher seulement sur la carte</string>
+    <string name="rule_alert_desc">Alerter à l\'approche</string>
+    <string name="rule_avoid_desc">Alerter et contourner</string>
+    <string name="onboarding_location_title">Votre position</string>
+    <string name="onboarding_location_body">Votre position sert à vous afficher sur la carte, à vous alerter près d\'un équipement et à planifier des itinéraires. Elle reste sur le téléphone : le serveur ne reçoit que la zone visible de la carte lors du chargement des points, et le départ et la destination lorsque vous planifiez un itinéraire.</string>
+    <string name="location_grant">Autoriser l\'accès à la position</string>
+    <string name="location_status_precise">Position précise autorisée</string>
+    <string name="location_status_approximate">Seule la position approximative est autorisée. Les alertes peuvent être imprécises.</string>
+    <string name="location_status_denied">Aucun accès à la position. La carte et les itinéraires fonctionnent, mais sans alertes.</string>
+    <string name="location_open_settings">Ouvrir les paramètres de l\'application</string>
+
+    <string name="settings_alerts">Alertes</string>
+    <string name="settings_alert_distance">Distance d\'alerte : %1$d m</string>
+    <string name="settings_sound">Alerte sonore</string>
+    <string name="settings_sound_desc">Message vocal ou son lors d\'une alerte</string>
+    <string name="settings_alert_mode">Quand l\'application doit-elle alerter ?</string>
+    <string name="alert_mode_foreground">Seulement quand l\'application est ouverte</string>
+    <string name="alert_mode_foreground_desc">La position n\'est utilisée que lorsque l\'application est à l\'écran.</string>
+    <string name="alert_mode_background">Aussi en arrière-plan</string>
+    <string name="alert_mode_background_desc">Alerte même écran éteint. Affiche une notification permanente et nécessite l\'accès à la position en permanence.</string>
+    <string name="settings_map_region">Zone de la carte</string>
+    <string name="settings_location">Position</string>
+    <string name="settings_about">Confidentialité</string>
+    <string name="settings_rerun_onboarding">Revoir l\'introduction</string>
 </resources>

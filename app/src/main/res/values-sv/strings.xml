@@ -26,4 +26,43 @@
     <string name="status_pending">Väntar</string>
     <string name="status_verified">Bekräftad</string>
     <string name="status_disputed">Ifrågasatt</string>
+
+    <string name="onboarding_next">Nästa</string>
+    <string name="onboarding_finish">Kom igång</string>
+    <string name="onboarding_step">Steg %1$d av %2$d</string>
+    <string name="onboarding_welcome_title">Välkommen till OvervaagNav</string>
+    <string name="onboarding_welcome_body">Se, rapportera och kör runt övervakningsutrustning. Inget konto och ingen spårning.</string>
+    <string name="onboarding_choose_language">Välj språk</string>
+    <string name="onboarding_region_title">Kartområde</string>
+    <string name="onboarding_region_body">Var kommer du främst att använda appen? Kartan kan alltid flyttas fritt.</string>
+    <string name="onboarding_region_note">Övervakningspunkter samlas än så länge in för Danmark.</string>
+    <string name="region_denmark">Danmark</string>
+    <string name="region_nordic">Norden</string>
+    <string name="region_europe">Europa</string>
+    <string name="onboarding_rules_title">Vad ska appen göra?</string>
+    <string name="onboarding_rules_body">Välj för varje typ av utrustning. Du kan ändra det senare under Inställningar.</string>
+    <string name="rule_show_only_desc">Visa endast på kartan</string>
+    <string name="rule_alert_desc">Varna när du närmar dig</string>
+    <string name="rule_avoid_desc">Varna och kör runt</string>
+    <string name="onboarding_location_title">Din position</string>
+    <string name="onboarding_location_body">Din position används för att visa dig på kartan, varna dig nära utrustning och planera rutter. Den stannar på telefonen: servern får bara det synliga kartutsnittet när punkter hämtas, och start och mål när du planerar en rutt.</string>
+    <string name="location_grant">Tillåt platsåtkomst</string>
+    <string name="location_status_precise">Exakt position tillåten</string>
+    <string name="location_status_approximate">Endast ungefärlig position tillåten. Varningar kan bli oprecisa.</string>
+    <string name="location_status_denied">Ingen platsåtkomst. Karta och rutter fungerar, men utan varningar.</string>
+    <string name="location_open_settings">Öppna appens inställningar</string>
+
+    <string name="settings_alerts">Varningar</string>
+    <string name="settings_alert_distance">Varningsavstånd: %1$d m</string>
+    <string name="settings_sound">Ljudvarning</string>
+    <string name="settings_sound_desc">Talat meddelande eller ljud vid varning</string>
+    <string name="settings_alert_mode">När ska appen varna?</string>
+    <string name="alert_mode_foreground">Bara när appen är öppen</string>
+    <string name="alert_mode_foreground_desc">Positionen används bara medan appen visas på skärmen.</string>
+    <string name="alert_mode_background">Även i bakgrunden</string>
+    <string name="alert_mode_background_desc">Varnar även med skärmen avstängd. Visar en fast avisering och kräver platsåtkomst hela tiden.</string>
+    <string name="settings_map_region">Kartområde</string>
+    <string name="settings_location">Position</string>
+    <string name="settings_about">Integritet</string>
+    <string name="settings_rerun_onboarding">Visa introduktionen igen</string>
 </resources>

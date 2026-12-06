@@ -7,6 +7,7 @@ import dk.blitzen.overvaagnav.domain.model.BoundingBox
 import dk.blitzen.overvaagnav.domain.model.Category
 import dk.blitzen.overvaagnav.domain.model.Favorite
 import dk.blitzen.overvaagnav.domain.model.LatLng
+import dk.blitzen.overvaagnav.domain.model.MapRegion
 import dk.blitzen.overvaagnav.domain.model.NewPointReport
 import dk.blitzen.overvaagnav.domain.model.RoutePlan
 import dk.blitzen.overvaagnav.domain.model.Rule
@@ -74,4 +75,8 @@ interface SettingsRepository {
     suspend fun setAlertDistanceMeters(meters: Int)
     suspend fun setSoundEnabled(enabled: Boolean)
     suspend fun setAlertMode(mode: AlertMode)
+    suspend fun setMapRegion(region: MapRegion)
+
+    /** Gemmer alle valg fra onboarding i én skrivning og markerer onboarding som færdig. */
+    suspend fun completeOnboarding(rules: Map<Category, Rule>, region: MapRegion)
 }
