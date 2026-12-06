@@ -14,6 +14,8 @@ import dk.blitzen.overvaagnav.data.local.AppCompatLanguageRepository
 import dk.blitzen.overvaagnav.data.local.DataStoreSettingsRepository
 import dk.blitzen.overvaagnav.data.local.DeviceIdStore
 import dk.blitzen.overvaagnav.data.repository.FavoritesRepositoryImpl
+import dk.blitzen.overvaagnav.data.repository.GeocodingRepositoryImpl
+import dk.blitzen.overvaagnav.domain.repository.GeocodingRepository
 import dk.blitzen.overvaagnav.data.repository.PointsRepositoryImpl
 import dk.blitzen.overvaagnav.data.repository.RouteRepositoryImpl
 import dk.blitzen.overvaagnav.domain.repository.DeviceIdRepository
@@ -57,4 +59,7 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindFavoritesRepository(impl: FavoritesRepositoryImpl): FavoritesRepository
+
+    @Binds
+    abstract fun bindGeocodingRepository(impl: GeocodingRepositoryImpl): GeocodingRepository
 }

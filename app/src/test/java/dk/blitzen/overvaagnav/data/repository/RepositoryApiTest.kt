@@ -230,6 +230,51 @@ class RepositoryApiTest {
         assertEquals(0, sent["avoid_categories"]!!.jsonArray.size)
     }
 
+    // --- Adressesøgning ---
+
+    @Test
+    fun `geocode sends trimmed query, rounded bias and no device id`() = runTest {
+        server.enqueue(
+            json(
+                """[
+                  {"label":"Vesterbrogade 1, 1620 København V","street":"Vesterbrogade","housenumber":"1","postcode":"1620","city":"København V","latitude":55.675,"longitude":12.567},
+                  {"label":"","street":"Vesterbrogade","housenumber":"2","postcode":"1620","city":"København V","latitude":55.6751,"longitude":12.5665},
+                  {"label":"Uden koordinater"}
+                ]""",
+            ),
+        )
+
+        val result = GeocodingRepositoryImpl(api).search("  vesterbrogade   1  ", near = LatLng(55.676123, 12.568765))
+
+        val list = (result as AppResult.Success).value
+        assertEquals(2, list.size)
+        assertEquals("Vesterbrogade 1, 1620 København V", list[0].label)
+        assertEquals("Vesterbrogade 2, 1620 København V", list[1].label) // label bygget fra felterne
+        val url = server.takeRequest().requestUrl!!
+        assertEquals("/api/v1/geocode", url.encodedPath)
+        assertEquals("vesterbrogade 1", url.queryParameter("q"))
+        assertEquals("55.68", url.queryParameter("lat"))
+        assertEquals("12.57", url.queryParameter("lon"))
+        assertNull(url.queryParameter("device_uuid"))
+    }
+
+    @Test
+    fun `geocode skips short queries and omits bias when unknown`() = runTest {
+        assertEquals(AppResult.Success(emptyList<Any>()), GeocodingRepositoryImpl(api).search("ve"))
+        assertEquals(0, server.requestCount)
+
+        server.enqueue(json("[]"))
+        GeocodingRepositoryImpl(api).search("Odense")
+        val url = server.takeRequest().requestUrl!!
+        assertNull(url.queryParameter("lat"))
+    }
+
+    @Test
+    fun `geocode endpoint missing on backend maps to NotFound`() = runTest {
+        server.enqueue(json("""{"detail":"Not Found"}""", code = 404))
+        assertEquals(AppResult.Failure(AppError.NotFound), GeocodingRepositoryImpl(api).search("Aarhus C"))
+    }
+
     // --- Favoritter ---
 
     @Test

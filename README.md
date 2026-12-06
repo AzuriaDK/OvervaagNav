@@ -41,5 +41,5 @@ CI (GitHub Actions) kører tests, build og lint på hver PR og uploader debug-AP
 - [ ] 1.3 Onboarding og indstillinger
 - [ ] 1.4 Hovedkort (MapLibre)
 - [ ] 1.5 Nærhedsadvarsler
-- [ ] 1.6 Ruteplanlægning og favoritter
+- [ ] 1.6 Ruteplanlægning, adressesøgning og favoritter (kræver backend-endpoint, se [docs/backend/geocode.md](docs/backend/geocode.md))
 - [ ] 1.7 Indberetning med foto og EXIF-tjek

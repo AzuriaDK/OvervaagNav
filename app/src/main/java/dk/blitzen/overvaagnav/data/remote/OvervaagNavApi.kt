@@ -3,6 +3,7 @@ package dk.blitzen.overvaagnav.data.remote
 import dk.blitzen.overvaagnav.data.remote.dto.CreateFavoriteRequestDto
 import dk.blitzen.overvaagnav.data.remote.dto.FavoriteDto
 import dk.blitzen.overvaagnav.data.remote.dto.FeatureCollectionDto
+import dk.blitzen.overvaagnav.data.remote.dto.GeocodeResultDto
 import dk.blitzen.overvaagnav.data.remote.dto.RouteRequestDto
 import dk.blitzen.overvaagnav.data.remote.dto.RouteResponseDto
 import kotlinx.serialization.json.JsonObject
@@ -68,6 +69,15 @@ interface OvervaagNavApi {
 
     @POST("api/v1/route")
     suspend fun planRoute(@Body body: RouteRequestDto): RouteResponseDto
+
+    /** Proxy i backenden foran en geokoder (Photon). Telefonen taler aldrig direkte med tredjeparten. */
+    @GET("api/v1/geocode")
+    suspend fun geocode(
+        @Query("q") query: String,
+        @Query("limit") limit: Int,
+        @Query("lat") lat: Double?,
+        @Query("lon") lon: Double?,
+    ): List<GeocodeResultDto>
 
     @GET("api/v1/favorites")
     suspend fun getFavorites(@Query("device_uuid") deviceUuid: String): List<FavoriteDto>

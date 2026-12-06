@@ -123,6 +123,19 @@ data class EncounteredDto(
     val status: String? = null,
 )
 
+// --- Adressesøgning (backend-proxy, se docs/backend/geocode.md) ---
+
+@Serializable
+data class GeocodeResultDto(
+    val label: String = "",
+    val street: String? = null,
+    @SerialName("housenumber") val houseNumber: String? = null,
+    val postcode: String? = null,
+    val city: String? = null,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+)
+
 // --- Favoritter ---
 
 @Serializable

@@ -3,6 +3,8 @@ package dk.blitzen.overvaagnav.data.remote
 import dk.blitzen.overvaagnav.data.remote.dto.EncounteredDto
 import dk.blitzen.overvaagnav.data.remote.dto.FavoriteDto
 import dk.blitzen.overvaagnav.data.remote.dto.FeatureDto
+import dk.blitzen.overvaagnav.data.remote.dto.GeocodeResultDto
+import dk.blitzen.overvaagnav.domain.model.AddressSuggestion
 import dk.blitzen.overvaagnav.data.remote.dto.ManeuverDto
 import dk.blitzen.overvaagnav.data.remote.dto.PointPropertiesDto
 import dk.blitzen.overvaagnav.data.remote.dto.RouteDto
@@ -105,6 +107,21 @@ internal fun EncounteredDto.toDomain(): EncounteredPoint? {
         location = location,
         comment = comment?.takeIf { it.isNotBlank() },
         status = PointStatus.fromApi(status),
+    )
+}
+
+internal fun GeocodeResultDto.toDomain(): AddressSuggestion? {
+    val location = safeLatLng(latitude, longitude) ?: return null
+    val streetLine = listOfNotNull(street, houseNumber).joinToString(" ").ifBlank { null }
+    val cityLine = listOfNotNull(postcode, city).joinToString(" ").ifBlank { null }
+    val fallbackLabel = listOfNotNull(streetLine, cityLine).joinToString(", ")
+    return AddressSuggestion(
+        label = label.ifBlank { fallbackLabel }.ifBlank { return null },
+        street = street,
+        houseNumber = houseNumber,
+        postcode = postcode,
+        city = city,
+        location = location,
     )
 }
 

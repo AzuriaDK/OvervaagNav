@@ -1,5 +1,6 @@
 package dk.blitzen.overvaagnav.domain.repository
 
+import dk.blitzen.overvaagnav.domain.model.AddressSuggestion
 import dk.blitzen.overvaagnav.domain.model.AlertMode
 import dk.blitzen.overvaagnav.domain.model.AppResult
 import dk.blitzen.overvaagnav.domain.model.BoundingBox
@@ -41,6 +42,18 @@ interface RouteRepository {
         destination: LatLng,
         avoidCategories: Set<Category>,
     ): AppResult<RoutePlan>
+}
+
+interface GeocodingRepository {
+    /**
+     * Søger efter adresser ("vejnavn nummer, by"). Under [MIN_QUERY_LENGTH] tegn returneres en tom liste
+     * uden netværkskald. [near] bruges kun til at sortere nære resultater først og afrundes til ca. 1 km.
+     */
+    suspend fun search(query: String, near: LatLng? = null): AppResult<List<AddressSuggestion>>
+
+    companion object {
+        const val MIN_QUERY_LENGTH = 3
+    }
 }
 
 interface FavoritesRepository {
