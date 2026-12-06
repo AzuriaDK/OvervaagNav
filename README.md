@@ -42,7 +42,7 @@ CI (GitHub Actions) kører tests, build og lint på hver PR og uploader debug-AP
 
 - [x] 1.1 Fundament: projekt, mørkt tema, 8 sprog med per-app-sprogvalg, Hilt, navigation, `device_uuid`
 - [x] 1.2 Datalag: API-klient, repositories, fejlhåndtering
-- [ ] 1.3 Onboarding og indstillinger
+- [x] 1.3 Onboarding og indstillinger
 - [ ] 1.4 Hovedkort (MapLibre)
 - [ ] 1.5 Nærhedsadvarsler
 - [ ] 1.6 Ruteplanlægning, adressesøgning og favoritter (kræver backend-endpoint, se [docs/backend/geocode.md](docs/backend/geocode.md))

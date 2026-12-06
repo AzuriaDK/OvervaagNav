@@ -132,3 +132,4 @@ Appen viser HTTP `429` som en almindelig serverfejl. Sig til, hvis der ønskes e
 | Dato | Appens trin | Ændring i dette dokument |
 |---|---|---|
 | 2026-12-06 | 1.2 | Oprettet med B1–B7 |
+| 2026-12-06 | 1.3 | Ingen nye backend-krav (onboarding og indstillinger er rent lokale) |

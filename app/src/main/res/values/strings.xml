@@ -28,4 +28,45 @@
     <string name="status_pending">Pending</string>
     <string name="status_verified">Verified</string>
     <string name="status_disputed">Disputed</string>
+
+    <!-- Onboarding (1.3) -->
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_finish">Get started</string>
+    <string name="onboarding_step">Step %1$d of %2$d</string>
+    <string name="onboarding_welcome_title">Welcome to OvervaagNav</string>
+    <string name="onboarding_welcome_body">See, report and drive around surveillance equipment. No account and no tracking.</string>
+    <string name="onboarding_choose_language">Choose language</string>
+    <string name="onboarding_region_title">Map area</string>
+    <string name="onboarding_region_body">Where will you mainly use the app? The map can always be moved freely.</string>
+    <string name="onboarding_region_note">Surveillance points are currently collected for Denmark.</string>
+    <string name="region_denmark">Denmark</string>
+    <string name="region_nordic">Nordic countries</string>
+    <string name="region_europe">Europe</string>
+    <string name="onboarding_rules_title">What should the app do?</string>
+    <string name="onboarding_rules_body">Choose for each type of equipment. You can change this later in Settings.</string>
+    <string name="rule_show_only_desc">Show on the map only</string>
+    <string name="rule_alert_desc">Warn when you get close</string>
+    <string name="rule_avoid_desc">Warn and route around it</string>
+    <string name="onboarding_location_title">Your location</string>
+    <string name="onboarding_location_body">Your location is used to show you on the map, warn you near equipment and plan routes. It stays on the phone: the server only receives the visible map area when points are loaded, and start and destination when you plan a route.</string>
+    <string name="location_grant">Allow location access</string>
+    <string name="location_status_precise">Precise location allowed</string>
+    <string name="location_status_approximate">Only approximate location allowed. Warnings may be inaccurate.</string>
+    <string name="location_status_denied">No location access. The map and routes work, but without warnings.</string>
+    <string name="location_open_settings">Open app settings</string>
+
+    <!-- Settings (1.3) -->
+    <string name="settings_alerts">Warnings</string>
+    <string name="settings_alert_distance">Warning distance: %1$d m</string>
+    <string name="settings_sound">Sound warning</string>
+    <string name="settings_sound_desc">Spoken message or sound when a warning is shown</string>
+    <string name="settings_alert_mode">When should the app warn?</string>
+    <string name="alert_mode_foreground">Only when the app is open</string>
+    <string name="alert_mode_foreground_desc">Location is only used while the app is on screen.</string>
+    <string name="alert_mode_background">Also in the background</string>
+    <string name="alert_mode_background_desc">Warns even with the screen off. Shows a permanent notification and needs location access all the time.</string>
+    <string name="settings_map_region">Map area</string>
+    <string name="settings_location">Location</string>
+    <string name="settings_about">Privacy</string>
+    <string name="settings_rerun_onboarding">Show introduction again</string>
 </resources>

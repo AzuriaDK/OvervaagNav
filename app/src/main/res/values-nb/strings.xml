@@ -26,4 +26,43 @@
     <string name="status_pending">Venter</string>
     <string name="status_verified">Bekreftet</string>
     <string name="status_disputed">Omstridt</string>
+
+    <string name="onboarding_next">Neste</string>
+    <string name="onboarding_finish">Kom i gang</string>
+    <string name="onboarding_step">Trinn %1$d av %2$d</string>
+    <string name="onboarding_welcome_title">Velkommen til OvervaagNav</string>
+    <string name="onboarding_welcome_body">Se, rapporter og kjør utenom overvåkingsutstyr. Ingen konto og ingen sporing.</string>
+    <string name="onboarding_choose_language">Velg språk</string>
+    <string name="onboarding_region_title">Kartområde</string>
+    <string name="onboarding_region_body">Hvor skal du hovedsakelig bruke appen? Kartet kan alltid flyttes fritt.</string>
+    <string name="onboarding_region_note">Overvåkingspunkter samles foreløpig inn for Danmark.</string>
+    <string name="region_denmark">Danmark</string>
+    <string name="region_nordic">Norden</string>
+    <string name="region_europe">Europa</string>
+    <string name="onboarding_rules_title">Hva skal appen gjøre?</string>
+    <string name="onboarding_rules_body">Velg for hver type utstyr. Du kan endre dette senere under Innstillinger.</string>
+    <string name="rule_show_only_desc">Vis bare på kartet</string>
+    <string name="rule_alert_desc">Varsle når du nærmer deg</string>
+    <string name="rule_avoid_desc">Varsle og kjør utenom</string>
+    <string name="onboarding_location_title">Din posisjon</string>
+    <string name="onboarding_location_body">Posisjonen din brukes til å vise deg på kartet, varsle deg nær utstyr og planlegge ruter. Den blir på telefonen: serveren får bare det synlige kartutsnittet når punkter hentes, og start og mål når du planlegger en rute.</string>
+    <string name="location_grant">Gi tilgang til posisjon</string>
+    <string name="location_status_precise">Nøyaktig posisjon er tillatt</string>
+    <string name="location_status_approximate">Bare omtrentlig posisjon er tillatt. Varsler kan bli unøyaktige.</string>
+    <string name="location_status_denied">Ingen tilgang til posisjon. Kart og ruter virker, men uten varsler.</string>
+    <string name="location_open_settings">Åpne appinnstillinger</string>
+
+    <string name="settings_alerts">Varsler</string>
+    <string name="settings_alert_distance">Varslingsavstand: %1$d m</string>
+    <string name="settings_sound">Lydvarsel</string>
+    <string name="settings_sound_desc">Talemelding eller lyd ved varsel</string>
+    <string name="settings_alert_mode">Når skal appen varsle?</string>
+    <string name="alert_mode_foreground">Bare når appen er åpen</string>
+    <string name="alert_mode_foreground_desc">Posisjonen brukes bare mens appen vises på skjermen.</string>
+    <string name="alert_mode_background">Også i bakgrunnen</string>
+    <string name="alert_mode_background_desc">Varsler også med skjermen av. Viser et fast varsel og krever tilgang til posisjon hele tiden.</string>
+    <string name="settings_map_region">Kartområde</string>
+    <string name="settings_location">Posisjon</string>
+    <string name="settings_about">Personvern</string>
+    <string name="settings_rerun_onboarding">Vis introduksjonen igjen</string>
 </resources>
