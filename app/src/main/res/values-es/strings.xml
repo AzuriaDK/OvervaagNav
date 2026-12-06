@@ -3,8 +3,6 @@
     <string name="nav_back">Atrás</string>
     <string name="nav_settings">Ajustes</string>
 
-    <string name="map_placeholder_title">Mapa próximamente</string>
-    <string name="map_placeholder_body">El mapa, la posición en directo y los puntos de vigilancia llegan en el paso 1.4.</string>
     <string name="privacy_note">Sin cuenta. Sin rastreo. Tu ID se queda en este teléfono.</string>
     <string name="device_id_label">ID local del dispositivo</string>
 
@@ -65,4 +63,33 @@
     <string name="settings_location">Ubicación</string>
     <string name="settings_about">Privacidad</string>
     <string name="settings_rerun_onboarding">Ver la introducción de nuevo</string>
+
+    <!-- Kort (1.4) -->
+    <string name="map_report">Informar</string>
+    <string name="map_route">Planificar ruta</string>
+    <string name="map_favorites">Favoritos</string>
+    <string name="map_center_me">Centrar en mí</string>
+    <string name="map_loading_points">Cargando puntos de vigilancia…</string>
+    <string name="map_points_error">No se pudieron cargar los puntos de vigilancia</string>
+    <string name="map_retry">Reintentar</string>
+    <string name="map_zoom_in">Acerca el mapa para ver los puntos de vigilancia</string>
+    <string name="map_location_needed">Permite el acceso a la ubicación para verte en el mapa</string>
+    <string name="map_waiting_for_location">Esperando la posición GPS…</string>
+    <string name="map_coming_soon">Llegará en una versión posterior</string>
+    <string name="point_ask">¿Sigue ahí el equipo?</string>
+    <string name="point_verify">Confirmar</string>
+    <string name="point_dispute">No está</string>
+    <string name="point_reported">Informado el %1$s</string>
+    <string name="point_direction">Dirección: %1$d°</string>
+    <string name="point_votes">%1$d confirmados · %2$d no está</string>
+    <string name="point_own">Tu informe</string>
+    <string name="point_delete">Eliminar mi informe</string>
+    <string name="point_photo">Foto del equipo</string>
+    <string name="point_vote_thanks">¡Gracias! Tu voto se ha registrado.</string>
+    <string name="point_already_voted">Ya has votado en este punto.</string>
+    <string name="point_deleted">Tu informe se ha eliminado.</string>
+    <string name="error_network">Sin conexión. Inténtalo de nuevo.</string>
+    <string name="error_forbidden">El servidor rechazó la acción.</string>
+    <string name="error_not_found">El punto ya no existe.</string>
+    <string name="error_generic">Algo salió mal. Inténtalo de nuevo.</string>
 </resources>

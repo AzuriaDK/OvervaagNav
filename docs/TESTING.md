@@ -75,7 +75,30 @@ curl -s "https://nav.blitzen.dk/api/v1/points?min_lat=54.5&min_lon=8&max_lat=57.
       kortområde gemmes og huskes efter genstart.
 - [ ] Indstillinger → *Vis introduktion igen* starter onboarding forfra med de nuværende valg.
 
-Selve advarslerne (inklusive baggrund) kommer i trin 1.5, og kortet i trin 1.4.
+Selve advarslerne (inklusive baggrund) kommer i trin 1.5.
+
+### Trin 1.4: Hovedkort
+Kræver internet (kortfliser fra OpenFreeMap, punkter fra `nav.blitzen.dk`).
+- [ ] Kortet vises i mørk stil og starter over det valgte kortområde (Danmark/Norden/Europa).
+- [ ] Nederst til venstre ses OpenStreetMap/OpenFreeMap-kreditering (i-knappen) og ikke dækket af knapper.
+- [ ] Med positionstilladelse: blå prik for din position. Første gang centreres kortet på dig.
+      Når du kører, vises en lille pil i kørselsretningen.
+- [ ] *Centrer på mig* følger din position. Trækker du i kortet, stopper følgningen (knappen skifter ikon).
+- [ ] Uden tilladelse: *Centrer på mig* viser en besked med knappen *Åbn appens indstillinger*.
+- [ ] Overvågningspunkterne i København og Odense vises med kategoriens farve og ikon:
+      hvid kant = bekræftet, stiplet grå kant = afventer, mørk markør = bestridt.
+      Punkter med retning har en lys kile, der peger i udstyrets retning.
+- [ ] Zoomet helt ud (fx hele Europa) vises "Zoom ind for at se overvågningspunkter".
+- [ ] Banneret "Henter overvågningspunkter…" vises kort ved panorering til et nyt område.
+- [ ] Flytilstand: banneret viser fejl med *Prøv igen*. Slå netværk til igen, og tryk på *Prøv igen*.
+- [ ] Tryk på et punkt: detaljeark med kategori, status, kommentar, evt. foto, retning, dato og antal stemmer.
+- [ ] *Bekræft* / *Er der ikke*: første gang "Tak! Din stemme er registreret." Anden gang på samme punkt:
+      "Du har allerede stemt på dette punkt." (backendens HTTP 409).
+- [ ] Et punkt, du selv har indberettet, viser *Din indberetning* og *Slet min indberetning* i stedet for stemmeknapper.
+      (Kan testes fuldt i trin 1.7, eller ved at oprette et punkt med `curl` og dit `device_uuid`.)
+- [ ] *Indberet*, *Planlæg rute* og *Favoritter* viser "Kommer i en senere version" (trin 1.6 og 1.7).
+- [ ] Skift sprog i Indstillinger, og gå tilbage: kortet og alle tekster er stadig korrekte.
+- [ ] Lås skærmen et minut, og lås op: kortet og positionen genoptages uden fejl.
 
 ## Fejlrapporter
 

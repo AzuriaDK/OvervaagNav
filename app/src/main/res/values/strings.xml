@@ -5,8 +5,6 @@
     <string name="nav_back">Back</string>
     <string name="nav_settings">Settings</string>
 
-    <string name="map_placeholder_title">Map coming soon</string>
-    <string name="map_placeholder_body">The map, live position and surveillance points arrive in step 1.4.</string>
     <string name="privacy_note">No account. No tracking. Your ID stays on this phone.</string>
     <string name="device_id_label">Local device ID</string>
 
@@ -69,4 +67,33 @@
     <string name="settings_location">Location</string>
     <string name="settings_about">Privacy</string>
     <string name="settings_rerun_onboarding">Show introduction again</string>
+
+    <!-- Kort (1.4) -->
+    <string name="map_report">Report</string>
+    <string name="map_route">Plan route</string>
+    <string name="map_favorites">Favourites</string>
+    <string name="map_center_me">Centre on me</string>
+    <string name="map_loading_points">Loading surveillance points…</string>
+    <string name="map_points_error">Could not load surveillance points</string>
+    <string name="map_retry">Retry</string>
+    <string name="map_zoom_in">Zoom in to see surveillance points</string>
+    <string name="map_location_needed">Allow location access to see yourself on the map</string>
+    <string name="map_waiting_for_location">Waiting for GPS position…</string>
+    <string name="map_coming_soon">Coming in a later version</string>
+    <string name="point_ask">Is the equipment still there?</string>
+    <string name="point_verify">Confirm</string>
+    <string name="point_dispute">Not there</string>
+    <string name="point_reported">Reported %1$s</string>
+    <string name="point_direction">Direction: %1$d°</string>
+    <string name="point_votes">%1$d confirmed · %2$d not there</string>
+    <string name="point_own">Your report</string>
+    <string name="point_delete">Delete my report</string>
+    <string name="point_photo">Photo of the equipment</string>
+    <string name="point_vote_thanks">Thanks! Your vote has been registered.</string>
+    <string name="point_already_voted">You have already voted on this point.</string>
+    <string name="point_deleted">Your report has been deleted.</string>
+    <string name="error_network">No connection. Please try again.</string>
+    <string name="error_forbidden">The server rejected the action.</string>
+    <string name="error_not_found">The point no longer exists.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
 </resources>

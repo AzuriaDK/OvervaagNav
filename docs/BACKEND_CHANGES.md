@@ -133,3 +133,4 @@ Appen viser HTTP `429` som en almindelig serverfejl. Sig til, hvis der ønskes e
 |---|---|---|
 | 2026-12-06 | 1.2 | Oprettet med B1–B7 |
 | 2026-12-06 | 1.3 | Ingen nye backend-krav (onboarding og indstillinger er rent lokale) |
+| 2026-12-06 | 1.4 | Ingen nye krav. Kortet bruger eksisterende `GET /points`, `POST /points/{id}/verify` (409 vises pænt) og `DELETE /points/my/{id}`. Kortfliser hentes fra OpenFreeMap, ikke fra backenden |

@@ -3,8 +3,6 @@
     <string name="nav_back">Terug</string>
     <string name="nav_settings">Instellingen</string>
 
-    <string name="map_placeholder_title">Kaart volgt binnenkort</string>
-    <string name="map_placeholder_body">Kaart, live-positie en surveillancepunten komen in stap 1.4.</string>
     <string name="privacy_note">Geen account. Geen tracking. Je ID blijft op deze telefoon.</string>
     <string name="device_id_label">Lokale apparaat-ID</string>
 
@@ -65,4 +63,33 @@
     <string name="settings_location">Locatie</string>
     <string name="settings_about">Privacy</string>
     <string name="settings_rerun_onboarding">Introductie opnieuw tonen</string>
+
+    <!-- Kort (1.4) -->
+    <string name="map_report">Melden</string>
+    <string name="map_route">Route plannen</string>
+    <string name="map_favorites">Favorieten</string>
+    <string name="map_center_me">Op mij centreren</string>
+    <string name="map_loading_points">Surveillancepunten laden…</string>
+    <string name="map_points_error">Kon surveillancepunten niet laden</string>
+    <string name="map_retry">Opnieuw</string>
+    <string name="map_zoom_in">Zoom in om surveillancepunten te zien</string>
+    <string name="map_location_needed">Sta locatietoegang toe om jezelf op de kaart te zien</string>
+    <string name="map_waiting_for_location">Wachten op GPS-positie…</string>
+    <string name="map_coming_soon">Komt in een latere versie</string>
+    <string name="point_ask">Is de apparatuur er nog?</string>
+    <string name="point_verify">Bevestigen</string>
+    <string name="point_dispute">Niet aanwezig</string>
+    <string name="point_reported">Gemeld op %1$s</string>
+    <string name="point_direction">Richting: %1$d°</string>
+    <string name="point_votes">%1$d bevestigd · %2$d niet aanwezig</string>
+    <string name="point_own">Jouw melding</string>
+    <string name="point_delete">Mijn melding verwijderen</string>
+    <string name="point_photo">Foto van de apparatuur</string>
+    <string name="point_vote_thanks">Bedankt! Je stem is geregistreerd.</string>
+    <string name="point_already_voted">Je hebt al op dit punt gestemd.</string>
+    <string name="point_deleted">Je melding is verwijderd.</string>
+    <string name="error_network">Geen verbinding. Probeer het opnieuw.</string>
+    <string name="error_forbidden">De server heeft de actie geweigerd.</string>
+    <string name="error_not_found">Het punt bestaat niet meer.</string>
+    <string name="error_generic">Er ging iets mis. Probeer het opnieuw.</string>
 </resources>

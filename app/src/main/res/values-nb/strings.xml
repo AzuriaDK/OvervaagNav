@@ -3,8 +3,6 @@
     <string name="nav_back">Tilbake</string>
     <string name="nav_settings">Innstillinger</string>
 
-    <string name="map_placeholder_title">Kartet kommer snart</string>
-    <string name="map_placeholder_body">Kart, live-posisjon og overvåkingspunkter kommer i trinn 1.4.</string>
     <string name="privacy_note">Ingen konto. Ingen sporing. ID-en din blir på telefonen.</string>
     <string name="device_id_label">Lokal enhets-ID</string>
 
@@ -65,4 +63,33 @@
     <string name="settings_location">Posisjon</string>
     <string name="settings_about">Personvern</string>
     <string name="settings_rerun_onboarding">Vis introduksjonen igjen</string>
+
+    <!-- Kort (1.4) -->
+    <string name="map_report">Rapporter</string>
+    <string name="map_route">Planlegg rute</string>
+    <string name="map_favorites">Favoritter</string>
+    <string name="map_center_me">Sentrer på meg</string>
+    <string name="map_loading_points">Henter overvåkingspunkter…</string>
+    <string name="map_points_error">Kunne ikke hente overvåkingspunkter</string>
+    <string name="map_retry">Prøv igjen</string>
+    <string name="map_zoom_in">Zoom inn for å se overvåkingspunkter</string>
+    <string name="map_location_needed">Gi tilgang til posisjon for å se deg selv på kartet</string>
+    <string name="map_waiting_for_location">Venter på GPS-posisjon…</string>
+    <string name="map_coming_soon">Kommer i en senere versjon</string>
+    <string name="point_ask">Er utstyret der fortsatt?</string>
+    <string name="point_verify">Bekreft</string>
+    <string name="point_dispute">Er ikke der</string>
+    <string name="point_reported">Rapportert %1$s</string>
+    <string name="point_direction">Retning: %1$d°</string>
+    <string name="point_votes">%1$d bekreftet · %2$d er ikke der</string>
+    <string name="point_own">Din rapport</string>
+    <string name="point_delete">Slett rapporten min</string>
+    <string name="point_photo">Bilde av utstyret</string>
+    <string name="point_vote_thanks">Takk! Stemmen din er registrert.</string>
+    <string name="point_already_voted">Du har allerede stemt på dette punktet.</string>
+    <string name="point_deleted">Rapporten din er slettet.</string>
+    <string name="error_network">Ingen tilkobling. Prøv igjen.</string>
+    <string name="error_forbidden">Serveren avviste handlingen.</string>
+    <string name="error_not_found">Punktet finnes ikke lenger.</string>
+    <string name="error_generic">Noe gikk galt. Prøv igjen.</string>
 </resources>

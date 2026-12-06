@@ -3,8 +3,6 @@
     <string name="nav_back">Tillbaka</string>
     <string name="nav_settings">Inställningar</string>
 
-    <string name="map_placeholder_title">Kartan kommer snart</string>
-    <string name="map_placeholder_body">Karta, liveposition och övervakningspunkter kommer i steg 1.4.</string>
     <string name="privacy_note">Inget konto. Ingen spårning. Ditt ID stannar på telefonen.</string>
     <string name="device_id_label">Lokalt enhets-ID</string>
 
@@ -65,4 +63,33 @@
     <string name="settings_location">Position</string>
     <string name="settings_about">Integritet</string>
     <string name="settings_rerun_onboarding">Visa introduktionen igen</string>
+
+    <!-- Kort (1.4) -->
+    <string name="map_report">Rapportera</string>
+    <string name="map_route">Planera rutt</string>
+    <string name="map_favorites">Favoriter</string>
+    <string name="map_center_me">Centrera på mig</string>
+    <string name="map_loading_points">Hämtar övervakningspunkter…</string>
+    <string name="map_points_error">Kunde inte hämta övervakningspunkter</string>
+    <string name="map_retry">Försök igen</string>
+    <string name="map_zoom_in">Zooma in för att se övervakningspunkter</string>
+    <string name="map_location_needed">Tillåt platsåtkomst för att se dig själv på kartan</string>
+    <string name="map_waiting_for_location">Väntar på GPS-position…</string>
+    <string name="map_coming_soon">Kommer i en senare version</string>
+    <string name="point_ask">Finns utrustningen kvar?</string>
+    <string name="point_verify">Bekräfta</string>
+    <string name="point_dispute">Finns inte</string>
+    <string name="point_reported">Rapporterad %1$s</string>
+    <string name="point_direction">Riktning: %1$d°</string>
+    <string name="point_votes">%1$d bekräftade · %2$d finns inte</string>
+    <string name="point_own">Din rapport</string>
+    <string name="point_delete">Radera min rapport</string>
+    <string name="point_photo">Foto av utrustningen</string>
+    <string name="point_vote_thanks">Tack! Din röst är registrerad.</string>
+    <string name="point_already_voted">Du har redan röstat på den här punkten.</string>
+    <string name="point_deleted">Din rapport har raderats.</string>
+    <string name="error_network">Ingen anslutning. Försök igen.</string>
+    <string name="error_forbidden">Servern avvisade åtgärden.</string>
+    <string name="error_not_found">Punkten finns inte längre.</string>
+    <string name="error_generic">Något gick fel. Försök igen.</string>
 </resources>
