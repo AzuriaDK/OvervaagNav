@@ -5,15 +5,18 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dk.blitzen.overvaagnav.R
+import dk.blitzen.overvaagnav.domain.model.AlertMode
 import dk.blitzen.overvaagnav.domain.model.AppError
 import dk.blitzen.overvaagnav.domain.model.AppResult
 import dk.blitzen.overvaagnav.domain.model.BoundingBox
 import dk.blitzen.overvaagnav.domain.model.LocationFix
 import dk.blitzen.overvaagnav.domain.model.MapRegion
+import dk.blitzen.overvaagnav.domain.model.ProximityState
 import dk.blitzen.overvaagnav.domain.model.SurveillancePoint
 import dk.blitzen.overvaagnav.domain.model.VoteType
 import dk.blitzen.overvaagnav.domain.repository.LocationRepository
 import dk.blitzen.overvaagnav.domain.repository.PointsRepository
+import dk.blitzen.overvaagnav.domain.repository.ProximityMonitor
 import dk.blitzen.overvaagnav.domain.repository.SettingsRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -48,6 +51,7 @@ data class MapUiState(
     val actionInProgress: Boolean = false,
     val followUser: Boolean = false,
     val hasLocationPermission: Boolean = false,
+    val alertMode: AlertMode = AlertMode.FOREGROUND_ONLY,
 ) {
     val selectedPoint: SurveillancePoint? get() = points.firstOrNull { it.id == selectedPointId }
 }
@@ -63,7 +67,11 @@ class MapViewModel @Inject constructor(
     private val pointsRepository: PointsRepository,
     private val locationRepository: LocationRepository,
     settingsRepository: SettingsRepository,
+    private val proximityMonitor: ProximityMonitor,
 ) : ViewModel() {
+
+    /** Aktuel nærhedsadvarsel til banneret. */
+    val proximity: StateFlow<ProximityState> = proximityMonitor.state
 
     private val _state = MutableStateFlow(MapUiState(hasLocationPermission = locationRepository.hasPermission()))
     val state: StateFlow<MapUiState> = _state.asStateFlow()
@@ -92,6 +100,11 @@ class MapViewModel @Inject constructor(
         viewModelScope.launch {
             val region = settingsRepository.settings.first().mapRegion
             _state.update { it.copy(initialRegion = region) }
+        }
+        viewModelScope.launch {
+            settingsRepository.settings.map { it.alertMode }.distinctUntilChanged().collect { mode ->
+                _state.update { it.copy(alertMode = mode) }
+            }
         }
         viewModelScope.launch {
             viewport.filterNotNull().debounce(VIEWPORT_DEBOUNCE_MS).collectLatest { load(it, force = false) }
@@ -134,6 +147,21 @@ class MapViewModel @Inject constructor(
     private fun refreshAfterChange() {
         lastFetch = null
         retry()
+    }
+
+    // --- Nærhedsadvarsler ---
+
+    /** Kortet holder nærhedsovervågningen kørende, mens det er synligt. */
+    fun startMonitoring() = proximityMonitor.acquire(MONITOR_HOLDER)
+
+    fun stopMonitoring() = proximityMonitor.release(MONITOR_HOLDER)
+
+    /** Åbner detaljearket for den aktuelle advarsel. */
+    fun openAlert(point: SurveillancePoint) {
+        if (_state.value.points.none { it.id == point.id }) {
+            _state.update { it.copy(points = it.points + point) }
+        }
+        selectPoint(point.id)
     }
 
     // --- Position ---
@@ -222,7 +250,13 @@ class MapViewModel @Inject constructor(
             b.minLat >= bounds.minLat && b.maxLat <= bounds.maxLat && b.minLon >= bounds.minLon && b.maxLon <= bounds.maxLon
     }
 
+    override fun onCleared() {
+        proximityMonitor.release(MONITOR_HOLDER)
+        super.onCleared()
+    }
+
     companion object {
+        private const val MONITOR_HOLDER = "map-screen"
         const val MIN_FETCH_ZOOM = 6.0
         const val USER_ZOOM = 14.5
         const val VIEWPORT_DEBOUNCE_MS = 350L

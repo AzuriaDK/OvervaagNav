@@ -21,9 +21,38 @@ data class LatLng(val latitude: Double, val longitude: Double) {
         return 2 * EARTH_RADIUS_M * asin(sqrt(a))
     }
 
+    /** Startkurs fra denne position mod [other] i grader 0–360 (0 = nord, 90 = øst). */
+    fun bearingTo(other: LatLng): Double {
+        val lat1 = Math.toRadians(latitude)
+        val lat2 = Math.toRadians(other.latitude)
+        val dLon = Math.toRadians(other.longitude - longitude)
+        val y = sin(dLon) * cos(lat2)
+        val x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(dLon)
+        return (Math.toDegrees(kotlin.math.atan2(y, x)) + 360.0) % 360.0
+    }
+
+    /** Kvadrat omkring positionen med "radius" [meters] i hver retning. */
+    fun boundsAround(meters: Double): BoundingBox {
+        val dLat = meters / METERS_PER_DEGREE_LAT
+        val dLon = meters / (METERS_PER_DEGREE_LAT * cos(Math.toRadians(latitude)).coerceAtLeast(0.01))
+        return BoundingBox(
+            minLat = (latitude - dLat).coerceAtLeast(-90.0),
+            minLon = (longitude - dLon).coerceAtLeast(-180.0),
+            maxLat = (latitude + dLat).coerceAtMost(90.0),
+            maxLon = (longitude + dLon).coerceAtMost(180.0),
+        )
+    }
+
     companion object {
         const val EARTH_RADIUS_M = 6_371_008.8
+        const val METERS_PER_DEGREE_LAT = 111_320.0
     }
+}
+
+/** Mindste vinkelforskel mellem to kurser i grader (0–180). */
+fun angleDifference(a: Double, b: Double): Double {
+    val d = ((a - b) % 360.0 + 360.0) % 360.0
+    return if (d > 180.0) 360.0 - d else d
 }
 
 data class BoundingBox(

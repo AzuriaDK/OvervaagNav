@@ -58,7 +58,7 @@
     <string name="alert_mode_foreground">Alleen als de app open is</string>
     <string name="alert_mode_foreground_desc">De locatie wordt alleen gebruikt zolang de app op het scherm staat.</string>
     <string name="alert_mode_background">Ook op de achtergrond</string>
-    <string name="alert_mode_background_desc">Waarschuwt ook met het scherm uit. Toont een vaste melding en heeft altijd locatietoegang nodig.</string>
+    <string name="alert_mode_background_desc">Waarschuwt ook met het scherm uit of een andere app open. Toont een vaste melding met een Stoppen-knop.</string>
     <string name="settings_map_region">Kaartgebied</string>
     <string name="settings_location">Locatie</string>
     <string name="settings_about">Privacy</string>
@@ -92,4 +92,20 @@
     <string name="error_forbidden">De server heeft de actie geweigerd.</string>
     <string name="error_not_found">Het punt bestaat niet meer.</string>
     <string name="error_generic">Er ging iets mis. Probeer het opnieuw.</string>
+
+    <!-- Advarsler (1.5) -->
+    <string name="alert_speech">%1$s over %2$d meter</string>
+    <string name="speech_anpr">Kentekenscanner</string>
+    <string name="speech_cctv">Bewakingscamera</string>
+    <string name="speech_wifi_bt">Wifi- en Bluetooth-scanner</string>
+    <string name="speech_biometric">Gezichtsherkenning</string>
+    <string name="speech_acoustic">Akoestische sensor</string>
+    <string name="alert_distance">Over %1$d m</string>
+    <string name="alert_banner_label">Surveillance vooruit</string>
+    <string name="notif_service_title">OvervaagNav waarschuwt voor surveillance</string>
+    <string name="notif_service_text">Je wordt gewaarschuwd als je apparatuur nadert. Tik om te openen.</string>
+    <string name="notif_stop">Stoppen</string>
+    <string name="notif_channel_service">Waarschuwingen op de achtergrond</string>
+    <string name="notif_channel_alerts">Surveillancewaarschuwingen</string>
+    <string name="notifications_denied">Meldingen staan uit. Waarschuwingen op de achtergrond zijn alleen hoorbaar.</string>
 </resources>

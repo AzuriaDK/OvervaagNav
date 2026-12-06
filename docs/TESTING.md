@@ -100,6 +100,28 @@ Kræver internet (kortfliser fra OpenFreeMap, punkter fra `nav.blitzen.dk`).
 - [ ] Skift sprog i Indstillinger, og gå tilbage: kortet og alle tekster er stadig korrekte.
 - [ ] Lås skærmen et minut, og lås op: kortet og positionen genoptages uden fejl.
 
+### Trin 1.5: Nærhedsadvarsler
+Kræver en tur forbi et kendt punkt, eller en falsk GPS-position: *Udviklerindstillinger → Vælg app til
+imiteret placering* med en app som "Fake GPS",. Appen selv skal ikke ændres.
+Seed-punkterne ligger bl.a. på Rådhuspladsen (55.679, 12.569).
+- [ ] Med kategorien sat til *Advar* (eller *Undgå*): inden for advarselsafstanden (standard 300 m)
+      vises et banner øverst med kategori og afstand, og der siges fx "Nummerpladescanner om 250 meter"
+      på appens sprog.
+- [ ] Mangler telefonen en stemme til sproget, afspilles et kort bip i stedet.
+- [ ] *Lydadvarsel* slået fra i Indstillinger: kun banner, ingen lyd.
+- [ ] Samme punkt annonceres højst én gang pr. 10 minutter; banneret bliver stående, mens man er tæt på.
+- [ ] Banneret forsvinder, når man er ca. 20 % længere væk end advarselsafstanden.
+- [ ] Under kørsel advares kun om punkter foran (ikke dem, man lige har passeret), undtagen inden for 60 m.
+- [ ] Kategori sat til *Vis kun* og punkter med status *Bestridt* giver ingen advarsel.
+- [ ] Tryk på banneret åbner punktets detaljeark.
+- [ ] *Kun når appen er åben*: gå til hjemmeskærmen. Der kommer ingen advarsler, og GPS-ikonet forsvinder.
+- [ ] *Også i baggrunden*: Android 13+ spørger om notifikationer. Når kortet åbnes, vises en fast
+      notifikation "OvervaagNav advarer om overvågning".
+      Gå til hjemmeskærmen eller sluk skærmen: advarsler kommer stadig som tale og som notifikation.
+- [ ] *Stop* i notifikationen stopper baggrundsadvarslerne. De startes igen, næste gang kortet åbnes.
+- [ ] Skift tilbage til *Kun når appen er åben*: den faste notifikation forsvinder.
+- [ ] Appen beder aldrig om "Tillad hele tiden" (baggrundsposition er bevidst ikke nødvendig).
+
 ## Fejlrapporter
 
 Opret et issue i repoet med telefonmodel, Android-version, trin/branch, hvad der skete, og gerne et

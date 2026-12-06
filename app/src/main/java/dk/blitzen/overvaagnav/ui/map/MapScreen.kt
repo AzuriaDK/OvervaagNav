@@ -3,6 +3,9 @@ package dk.blitzen.overvaagnav.ui.map
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,8 +46,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dk.blitzen.overvaagnav.R
+import dk.blitzen.overvaagnav.domain.model.AlertMode
+import dk.blitzen.overvaagnav.service.ProximityService
 
 @Composable
 fun MapScreen(
@@ -53,6 +59,7 @@ fun MapScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val userLocation by viewModel.userLocation.collectAsStateWithLifecycle()
+    val proximity by viewModel.proximity.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
 
@@ -63,6 +70,21 @@ fun MapScreen(
     LifecycleResumeEffect(Unit) {
         viewModel.refreshPermission()
         onPauseOrDispose { }
+    }
+
+    // Nærhedsadvarsler kører, mens kortet er synligt.
+    LifecycleStartEffect(Unit) {
+        viewModel.startMonitoring()
+        onStopOrDispose { viewModel.stopMonitoring() }
+    }
+
+    // Baggrundstjenesten startes kun herfra, dvs. mens appen er synlig (krav for location-services).
+    LaunchedEffect(state.alertMode, state.hasLocationPermission) {
+        if (state.alertMode == AlertMode.BACKGROUND && state.hasLocationPermission) {
+            ProximityService.start(context)
+        } else {
+            ProximityService.stop(context)
+        }
     }
 
     val openSettingsLabel = stringResource(R.string.location_open_settings)
@@ -100,11 +122,18 @@ fun MapScreen(
                 )
             }
 
-            StatusBanner(
-                state = state,
-                onRetry = viewModel::retry,
-                modifier = Modifier.align(Alignment.TopCenter).safeDrawingPadding().padding(top = 12.dp),
-            )
+            Column(
+                Modifier.align(Alignment.TopCenter).safeDrawingPadding().padding(top = 12.dp, start = 16.dp, end = 16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                AnimatedVisibility(visible = proximity.current != null, enter = fadeIn(), exit = fadeOut()) {
+                    proximity.current?.let { alert ->
+                        ProximityBanner(alert = alert, onClick = { viewModel.openAlert(alert.point) })
+                    }
+                }
+                StatusBanner(state = state, onRetry = viewModel::retry)
+            }
 
             Column(
                 modifier = Modifier

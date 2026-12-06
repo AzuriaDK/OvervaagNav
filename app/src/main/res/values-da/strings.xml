@@ -58,7 +58,7 @@
     <string name="alert_mode_foreground">Kun når appen er åben</string>
     <string name="alert_mode_foreground_desc">Positionen bruges kun, mens appen er på skærmen.</string>
     <string name="alert_mode_background">Også i baggrunden</string>
-    <string name="alert_mode_background_desc">Advarer også med skærmen slukket. Viser en fast notifikation og kræver adgang til position hele tiden.</string>
+    <string name="alert_mode_background_desc">Advarer også med skærmen slukket eller en anden app åben. Viser en fast notifikation med en Stop-knap.</string>
     <string name="settings_map_region">Kortområde</string>
     <string name="settings_location">Position</string>
     <string name="settings_about">Privatliv</string>
@@ -92,4 +92,20 @@
     <string name="error_forbidden">Serveren afviste handlingen.</string>
     <string name="error_not_found">Punktet findes ikke længere.</string>
     <string name="error_generic">Noget gik galt. Prøv igen.</string>
+
+    <!-- Advarsler (1.5) -->
+    <string name="alert_speech">%1$s om %2$d meter</string>
+    <string name="speech_anpr">Nummerpladescanner</string>
+    <string name="speech_cctv">Overvågningskamera</string>
+    <string name="speech_wifi_bt">Wi-Fi- og Bluetooth-scanner</string>
+    <string name="speech_biometric">Ansigtsgenkendelse</string>
+    <string name="speech_acoustic">Akustisk sensor</string>
+    <string name="alert_distance">Om %1$d m</string>
+    <string name="alert_banner_label">Overvågning forude</string>
+    <string name="notif_service_title">OvervaagNav advarer om overvågning</string>
+    <string name="notif_service_text">Du advares, når du nærmer dig udstyr. Tryk for at åbne.</string>
+    <string name="notif_stop">Stop</string>
+    <string name="notif_channel_service">Advarsler i baggrunden</string>
+    <string name="notif_channel_alerts">Overvågningsadvarsler</string>
+    <string name="notifications_denied">Notifikationer er slået fra. Advarsler i baggrunden gives kun som lyd.</string>
 </resources>

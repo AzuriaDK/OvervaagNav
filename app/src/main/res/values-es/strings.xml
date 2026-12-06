@@ -58,7 +58,7 @@
     <string name="alert_mode_foreground">Solo con la app abierta</string>
     <string name="alert_mode_foreground_desc">La ubicación solo se usa mientras la app está en pantalla.</string>
     <string name="alert_mode_background">También en segundo plano</string>
-    <string name="alert_mode_background_desc">Avisa incluso con la pantalla apagada. Muestra una notificación fija y necesita acceso a la ubicación en todo momento.</string>
+    <string name="alert_mode_background_desc">Avisa incluso con la pantalla apagada u otra app abierta. Muestra una notificación fija con un botón Detener.</string>
     <string name="settings_map_region">Zona del mapa</string>
     <string name="settings_location">Ubicación</string>
     <string name="settings_about">Privacidad</string>
@@ -92,4 +92,20 @@
     <string name="error_forbidden">El servidor rechazó la acción.</string>
     <string name="error_not_found">El punto ya no existe.</string>
     <string name="error_generic">Algo salió mal. Inténtalo de nuevo.</string>
+
+    <!-- Advarsler (1.5) -->
+    <string name="alert_speech">%1$s a %2$d metros</string>
+    <string name="speech_anpr">Lector de matrículas</string>
+    <string name="speech_cctv">Cámara de vigilancia</string>
+    <string name="speech_wifi_bt">Escáner Wi-Fi y Bluetooth</string>
+    <string name="speech_biometric">Reconocimiento facial</string>
+    <string name="speech_acoustic">Sensor acústico</string>
+    <string name="alert_distance">A %1$d m</string>
+    <string name="alert_banner_label">Vigilancia por delante</string>
+    <string name="notif_service_title">OvervaagNav avisa de la vigilancia</string>
+    <string name="notif_service_text">Recibirás un aviso al acercarte a un equipo. Toca para abrir.</string>
+    <string name="notif_stop">Detener</string>
+    <string name="notif_channel_service">Avisos en segundo plano</string>
+    <string name="notif_channel_alerts">Avisos de vigilancia</string>
+    <string name="notifications_denied">Las notificaciones están desactivadas. Los avisos en segundo plano solo serán sonoros.</string>
 </resources>

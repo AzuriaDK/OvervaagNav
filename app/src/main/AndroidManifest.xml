@@ -3,9 +3,13 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Forgrundsposition. Baggrundsposition og foreground service tilføjes i trin 1.5. -->
+    <!-- Kun "mens appen bruges". Baggrundsadvarsler bruger en foreground service startet fra appen,
+         så ACCESS_BACKGROUND_LOCATION er bevidst ikke med. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 
     <application
@@ -29,6 +33,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".service.ProximityService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
 
         <!-- Gemmer per-app-sprogvalget selv på Android 8–12 (Android 13+ håndterer det i systemet). -->
         <service

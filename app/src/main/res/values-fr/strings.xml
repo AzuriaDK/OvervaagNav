@@ -58,7 +58,7 @@
     <string name="alert_mode_foreground">Seulement quand l\'application est ouverte</string>
     <string name="alert_mode_foreground_desc">La position n\'est utilisée que lorsque l\'application est à l\'écran.</string>
     <string name="alert_mode_background">Aussi en arrière-plan</string>
-    <string name="alert_mode_background_desc">Alerte même écran éteint. Affiche une notification permanente et nécessite l\'accès à la position en permanence.</string>
+    <string name="alert_mode_background_desc">Alerte même écran éteint ou dans une autre application. Affiche une notification permanente avec un bouton Arrêter.</string>
     <string name="settings_map_region">Zone de la carte</string>
     <string name="settings_location">Position</string>
     <string name="settings_about">Confidentialité</string>
@@ -92,4 +92,20 @@
     <string name="error_forbidden">Le serveur a refusé l\'action.</string>
     <string name="error_not_found">Le point n\'existe plus.</string>
     <string name="error_generic">Une erreur s\'est produite. Veuillez réessayer.</string>
+
+    <!-- Advarsler (1.5) -->
+    <string name="alert_speech">%1$s dans %2$d mètres</string>
+    <string name="speech_anpr">Lecteur de plaques</string>
+    <string name="speech_cctv">Caméra de surveillance</string>
+    <string name="speech_wifi_bt">Capteur Wi-Fi et Bluetooth</string>
+    <string name="speech_biometric">Reconnaissance faciale</string>
+    <string name="speech_acoustic">Capteur acoustique</string>
+    <string name="alert_distance">Dans %1$d m</string>
+    <string name="alert_banner_label">Surveillance à l\'approche</string>
+    <string name="notif_service_title">OvervaagNav vous alerte de la surveillance</string>
+    <string name="notif_service_text">Vous serez alerté à l\'approche d\'un équipement. Appuyez pour ouvrir.</string>
+    <string name="notif_stop">Arrêter</string>
+    <string name="notif_channel_service">Alertes en arrière-plan</string>
+    <string name="notif_channel_alerts">Alertes de surveillance</string>
+    <string name="notifications_denied">Les notifications sont désactivées. Les alertes en arrière-plan sont uniquement sonores.</string>
 </resources>

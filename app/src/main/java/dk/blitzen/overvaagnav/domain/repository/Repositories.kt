@@ -16,7 +16,10 @@ import dk.blitzen.overvaagnav.domain.model.StatusFilter
 import dk.blitzen.overvaagnav.domain.model.SurveillancePoint
 import dk.blitzen.overvaagnav.domain.model.UserSettings
 import dk.blitzen.overvaagnav.domain.model.VoteType
+import dk.blitzen.overvaagnav.domain.model.ProximityAlert
+import dk.blitzen.overvaagnav.domain.model.ProximityState
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 
 // Interfaces, som UI'et (og senere Android Auto) afhænger af. Implementationerne ligger i data/.
@@ -76,6 +79,20 @@ interface LocationRepository {
      * værdier. Bruges af kortet nu og af nærhedsmotoren (trin 1.5) og Android Auto (Fase 2).
      */
     fun locationUpdates(intervalMillis: Long = 1_000): Flow<LocationFix>
+}
+
+/**
+ * Nærhedsovervågning. Kører, så længe mindst én "holder" (kortskærmen eller baggrundstjenesten) har
+ * kaldt [acquire] uden [release]. Uafhængig af UI, så Android Auto kan bruge den i Fase 2.
+ */
+interface ProximityMonitor {
+    val state: StateFlow<ProximityState>
+
+    /** Udsendes én gang pr. ny advarsel (efter cooldown). Lyd afspilles af monitoren selv. */
+    val alerts: SharedFlow<ProximityAlert>
+
+    fun acquire(holder: String)
+    fun release(holder: String)
 }
 
 interface SettingsRepository {
