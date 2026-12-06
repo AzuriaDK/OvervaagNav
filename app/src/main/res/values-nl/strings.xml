@@ -75,7 +75,6 @@
     <string name="map_zoom_in">Zoom in om surveillancepunten te zien</string>
     <string name="map_location_needed">Sta locatietoegang toe om jezelf op de kaart te zien</string>
     <string name="map_waiting_for_location">Wachten op GPS-positie…</string>
-    <string name="map_coming_soon">Komt in een latere versie</string>
     <string name="point_ask">Is de apparatuur er nog?</string>
     <string name="point_verify">Bevestigen</string>
     <string name="point_dispute">Niet aanwezig</string>
@@ -145,4 +144,31 @@
     <string name="time_hours_minutes">%1$d u %2$d min</string>
     <string name="distance_meters">%1$d m</string>
     <string name="distance_km">%1$s km</string>
+
+    <!-- Indberetning (1.7) -->
+    <string name="report_title">Apparatuur melden</string>
+    <string name="report_location_hint">Verschuif de kaart tot het kruis precies op de apparatuur staat. Bestaande punten worden getoond, zodat je ziet of het al gemeld is.</string>
+    <string name="report_category">Soort apparatuur</string>
+    <string name="report_choose_category">Kies het soort apparatuur.</string>
+    <string name="report_direction">Richting (optioneel)</string>
+    <string name="report_direction_toggle">De apparatuur wijst in een bepaalde richting</string>
+    <string name="report_use_compass">Kompas gebruiken</string>
+    <string name="report_compass_hint">Richt de achterkant van de telefoon dezelfde kant op als de apparatuur en tik op Kompas gebruiken, of stel de richting in met de schuifregelaar.</string>
+    <string name="report_compass_failed">Kompas kon niet worden gelezen. Stel de richting in met de schuifregelaar.</string>
+    <string name="report_comment">Opmerking (optioneel)</string>
+    <string name="report_comment_hint">Bijv. bevestigd aan de lantaarnpaal bij het kruispunt</string>
+    <string name="report_photo">Foto (optioneel)</string>
+    <string name="report_take_photo">Foto maken</string>
+    <string name="report_pick_photo">Uit galerij</string>
+    <string name="report_photo_hint">Een foto die ter plekke is gemaakt met locatie aan in de camera kan het punt snel bevestigen.</string>
+    <string name="report_remove_photo">Foto verwijderen</string>
+    <string name="report_photo_within">De foto is %1$d m van het punt gemaakt en kan het bevestigen.</string>
+    <string name="report_photo_too_far">De foto is %1$d m van het punt gemaakt (meer dan 50 m) en kan het niet bevestigen. Hij kan wel worden verzonden.</string>
+    <string name="report_photo_no_gps">De foto heeft geen locatiegegevens en kan het punt niet automatisch bevestigen. Hij kan wel worden verzonden.</string>
+    <string name="report_exif_stripped_server">Locatie- en cameragegevens (EXIF) worden op onze server uit de foto verwijderd voordat deze wordt opgeslagen.</string>
+    <string name="report_exif_stripped_device">Locatie- en cameragegevens (EXIF) worden op je telefoon verwijderd voordat de foto wordt verzonden.</string>
+    <string name="report_photo_failed">Kon de foto niet lezen.</string>
+    <string name="report_submit">Melding versturen</string>
+    <string name="report_rejected">De server heeft de melding geweigerd.</string>
+    <string name="report_thanks">Bedankt! Je melding is verzonden en wacht op bevestiging.</string>
 </resources>

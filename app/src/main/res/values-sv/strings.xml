@@ -75,7 +75,6 @@
     <string name="map_zoom_in">Zooma in för att se övervakningspunkter</string>
     <string name="map_location_needed">Tillåt platsåtkomst för att se dig själv på kartan</string>
     <string name="map_waiting_for_location">Väntar på GPS-position…</string>
-    <string name="map_coming_soon">Kommer i en senare version</string>
     <string name="point_ask">Finns utrustningen kvar?</string>
     <string name="point_verify">Bekräfta</string>
     <string name="point_dispute">Finns inte</string>
@@ -145,4 +144,31 @@
     <string name="time_hours_minutes">%1$d tim %2$d min</string>
     <string name="distance_meters">%1$d m</string>
     <string name="distance_km">%1$s km</string>
+
+    <!-- Indberetning (1.7) -->
+    <string name="report_title">Rapportera utrustning</string>
+    <string name="report_location_hint">Flytta kartan så att korset står exakt på utrustningen. Befintliga punkter visas, så du ser om den redan är rapporterad.</string>
+    <string name="report_category">Typ av utrustning</string>
+    <string name="report_choose_category">Välj typ av utrustning.</string>
+    <string name="report_direction">Riktning (valfritt)</string>
+    <string name="report_direction_toggle">Utrustningen pekar åt ett visst håll</string>
+    <string name="report_use_compass">Använd kompass</string>
+    <string name="report_compass_hint">Rikta telefonens baksida åt samma håll som utrustningen och tryck Använd kompass, eller ställ in riktningen med reglaget.</string>
+    <string name="report_compass_failed">Kunde inte läsa kompassen. Ställ in riktningen med reglaget.</string>
+    <string name="report_comment">Kommentar (valfritt)</string>
+    <string name="report_comment_hint">T.ex. monterad på lyktstolpen vid korsningen</string>
+    <string name="report_photo">Foto (valfritt)</string>
+    <string name="report_take_photo">Ta foto</string>
+    <string name="report_pick_photo">Från galleri</string>
+    <string name="report_photo_hint">Ett foto taget på plats med platsinformation påslagen i kameran kan snabbt bekräfta punkten.</string>
+    <string name="report_remove_photo">Ta bort foto</string>
+    <string name="report_photo_within">Fotot togs %1$d m från punkten och kan bekräfta den.</string>
+    <string name="report_photo_too_far">Fotot togs %1$d m från punkten (mer än 50 m), så det kan inte bekräfta den. Det kan ändå skickas.</string>
+    <string name="report_photo_no_gps">Fotot saknar platsdata, så det kan inte bekräfta punkten automatiskt. Det kan ändå skickas.</string>
+    <string name="report_exif_stripped_server">Plats- och kameradata (EXIF) tas bort från fotot på vår server innan det sparas.</string>
+    <string name="report_exif_stripped_device">Plats- och kameradata (EXIF) tas bort på din telefon innan fotot skickas.</string>
+    <string name="report_photo_failed">Kunde inte läsa fotot.</string>
+    <string name="report_submit">Skicka rapport</string>
+    <string name="report_rejected">Servern avvisade rapporten.</string>
+    <string name="report_thanks">Tack! Din rapport har skickats och väntar på bekräftelse.</string>
 </resources>

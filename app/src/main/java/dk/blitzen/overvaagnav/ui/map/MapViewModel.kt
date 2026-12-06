@@ -241,8 +241,10 @@ class MapViewModel @Inject constructor(
         }
     }
 
-    fun comingSoon() {
-        _messages.trySend(MapMessage(R.string.map_coming_soon))
+    /** Efter en indberetning: tak, og genindlæs, så det nye punkt vises. */
+    fun onPointReported() {
+        _messages.trySend(MapMessage(R.string.report_thanks))
+        refreshAfterChange()
     }
 
     private data class Fetch(val bounds: BoundingBox, val timeMillis: Long) {

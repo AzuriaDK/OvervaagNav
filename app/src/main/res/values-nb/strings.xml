@@ -75,7 +75,6 @@
     <string name="map_zoom_in">Zoom inn for å se overvåkingspunkter</string>
     <string name="map_location_needed">Gi tilgang til posisjon for å se deg selv på kartet</string>
     <string name="map_waiting_for_location">Venter på GPS-posisjon…</string>
-    <string name="map_coming_soon">Kommer i en senere versjon</string>
     <string name="point_ask">Er utstyret der fortsatt?</string>
     <string name="point_verify">Bekreft</string>
     <string name="point_dispute">Er ikke der</string>
@@ -145,4 +144,31 @@
     <string name="time_hours_minutes">%1$d t %2$d min</string>
     <string name="distance_meters">%1$d m</string>
     <string name="distance_km">%1$s km</string>
+
+    <!-- Indberetning (1.7) -->
+    <string name="report_title">Rapporter utstyr</string>
+    <string name="report_location_hint">Flytt kartet slik at krysset står nøyaktig på utstyret. Eksisterende punkter vises, så du ser om det allerede er rapportert.</string>
+    <string name="report_category">Type utstyr</string>
+    <string name="report_choose_category">Velg type utstyr.</string>
+    <string name="report_direction">Retning (valgfritt)</string>
+    <string name="report_direction_toggle">Utstyret peker i en bestemt retning</string>
+    <string name="report_use_compass">Bruk kompass</string>
+    <string name="report_compass_hint">Pek baksiden av telefonen samme vei som utstyret og trykk Bruk kompass, eller still inn retningen med glidebryteren.</string>
+    <string name="report_compass_failed">Kunne ikke lese kompasset. Still inn retningen med glidebryteren.</string>
+    <string name="report_comment">Kommentar (valgfritt)</string>
+    <string name="report_comment_hint">F.eks. montert på lyktestolpen ved krysset</string>
+    <string name="report_photo">Bilde (valgfritt)</string>
+    <string name="report_take_photo">Ta bilde</string>
+    <string name="report_pick_photo">Fra galleri</string>
+    <string name="report_photo_hint">Et bilde tatt på stedet med posisjon slått på i kameraet kan raskt bekrefte punktet.</string>
+    <string name="report_remove_photo">Fjern bilde</string>
+    <string name="report_photo_within">Bildet er tatt %1$d m fra punktet og kan bekrefte det.</string>
+    <string name="report_photo_too_far">Bildet er tatt %1$d m fra punktet (mer enn 50 m), så det kan ikke bekrefte det. Det kan likevel sendes.</string>
+    <string name="report_photo_no_gps">Bildet har ingen posisjonsdata, så det kan ikke bekrefte punktet automatisk. Det kan likevel sendes.</string>
+    <string name="report_exif_stripped_server">Posisjons- og kameradata (EXIF) fjernes fra bildet på serveren vår før det lagres.</string>
+    <string name="report_exif_stripped_device">Posisjons- og kameradata (EXIF) fjernes på telefonen din før bildet sendes.</string>
+    <string name="report_photo_failed">Kunne ikke lese bildet.</string>
+    <string name="report_submit">Send rapport</string>
+    <string name="report_rejected">Serveren avviste rapporten.</string>
+    <string name="report_thanks">Takk! Rapporten din er sendt og venter på bekreftelse.</string>
 </resources>

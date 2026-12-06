@@ -75,7 +75,6 @@
     <string name="map_zoom_in">Hineinzoomen, um Überwachungspunkte zu sehen</string>
     <string name="map_location_needed">Erlaube den Standortzugriff, um dich auf der Karte zu sehen</string>
     <string name="map_waiting_for_location">Warte auf GPS-Position…</string>
-    <string name="map_coming_soon">Kommt in einer späteren Version</string>
     <string name="point_ask">Ist die Technik noch da?</string>
     <string name="point_verify">Bestätigen</string>
     <string name="point_dispute">Nicht da</string>
@@ -145,4 +144,31 @@
     <string name="time_hours_minutes">%1$d Std. %2$d Min.</string>
     <string name="distance_meters">%1$d m</string>
     <string name="distance_km">%1$s km</string>
+
+    <!-- Indberetning (1.7) -->
+    <string name="report_title">Technik melden</string>
+    <string name="report_location_hint">Verschiebe die Karte, bis das Kreuz genau auf der Technik liegt. Vorhandene Punkte werden angezeigt, damit du siehst, ob sie schon gemeldet ist.</string>
+    <string name="report_category">Art der Technik</string>
+    <string name="report_choose_category">Wähle die Art der Technik.</string>
+    <string name="report_direction">Richtung (optional)</string>
+    <string name="report_direction_toggle">Die Technik zeigt in eine bestimmte Richtung</string>
+    <string name="report_use_compass">Kompass nutzen</string>
+    <string name="report_compass_hint">Richte die Rückseite des Telefons wie die Technik aus und tippe auf Kompass nutzen, oder stelle die Richtung mit dem Regler ein.</string>
+    <string name="report_compass_failed">Kompass konnte nicht gelesen werden. Stelle die Richtung mit dem Regler ein.</string>
+    <string name="report_comment">Kommentar (optional)</string>
+    <string name="report_comment_hint">Z. B. am Laternenmast an der Kreuzung montiert</string>
+    <string name="report_photo">Foto (optional)</string>
+    <string name="report_take_photo">Foto aufnehmen</string>
+    <string name="report_pick_photo">Aus Galerie</string>
+    <string name="report_photo_hint">Ein vor Ort aufgenommenes Foto mit aktiviertem Standort in der Kamera kann den Punkt schnell bestätigen.</string>
+    <string name="report_remove_photo">Foto entfernen</string>
+    <string name="report_photo_within">Das Foto wurde %1$d m vom Punkt entfernt aufgenommen und kann ihn bestätigen.</string>
+    <string name="report_photo_too_far">Das Foto wurde %1$d m vom Punkt entfernt aufgenommen (mehr als 50 m) und kann ihn nicht bestätigen. Es kann trotzdem gesendet werden.</string>
+    <string name="report_photo_no_gps">Das Foto enthält keine Standortdaten und kann den Punkt nicht automatisch bestätigen. Es kann trotzdem gesendet werden.</string>
+    <string name="report_exif_stripped_server">Standort- und Kameradaten (EXIF) werden auf unserem Server vor dem Speichern aus dem Foto entfernt.</string>
+    <string name="report_exif_stripped_device">Standort- und Kameradaten (EXIF) werden auf deinem Telefon entfernt, bevor das Foto gesendet wird.</string>
+    <string name="report_photo_failed">Das Foto konnte nicht gelesen werden.</string>
+    <string name="report_submit">Meldung senden</string>
+    <string name="report_rejected">Der Server hat die Meldung abgelehnt.</string>
+    <string name="report_thanks">Danke! Deine Meldung wurde gesendet und wartet auf Bestätigung.</string>
 </resources>

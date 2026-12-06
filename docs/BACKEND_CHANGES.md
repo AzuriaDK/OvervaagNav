@@ -18,6 +18,7 @@ Nginx Proxy Manager, Proxy Host #30). Appen kalder kun `https://nav.blitzen.dk/`
 | [B6](#b6-svarskemaer-i-openapi) | Svarskemaer (`response_model`) i OpenAPI | Lav | – | Åben |
 | [B7](#b7-rate-limiting-på-skrivende-endpoints) | Rate limiting på indberetning og stemmer | Mellem | – | Åben |
 | [B8](#b8-rutevejledning-på-brugerens-sprog) | Rutevejledning på brugerens sprog (`language` → Valhalla) | Mellem | Trin 1.6 | Åben |
+| [B9](#b9-store-fotos-gennem-proxyen) | Tillad fotos på op til ca. 20 MB gennem Nginx Proxy Manager | **Påkrævet (tjek)** | Trin 1.7 | Åben |
 
 Appen virker med backenden, som den er i dag, bortset fra adressesøgning (B1). Alle andre punkter er
 forbedringer, og appen håndterer allerede begge varianter, hvor det er relevant.
@@ -151,6 +152,39 @@ curl -s -X POST https://nav.blitzen.dk/api/v1/route -H 'Content-Type: applicatio
 # Forventet: dansk tekst, fx "Kør mod nord på …"
 ```
 
+## B9: Store fotos gennem proxyen
+
+Fra trin 1.7 kan appen sende fotos direkte fra kameraet. Som standard sendes originalen (typisk 3–12 MB,
+JPEG eller HEIC), så backenden selv kan lave 50 m-tjekket på EXIF og derefter fjerne EXIF, som briefen
+beskriver. Nginx' standardgrænse for request-størrelse er 1 MB. Er den ikke hævet i Nginx Proxy Manager,
+afvises uploads med HTTP 413, og appen viser "Noget gik galt".
+
+**Rettelse:** i Proxy Host #30 → *Advanced*:
+```nginx
+client_max_body_size 20m;
+```
+og tjek, at FastAPI accepterer `image/jpeg`, `image/png`, `image/webp` og `image/heic` (fotos fra iPhone-delte
+billeder og nogle Android-kameraer er HEIC).
+
+**Accepttest:**
+```bash
+head -c 8000000 /dev/urandom > /tmp/big.jpg   # ikke et gyldigt billede: forvent 4xx fra FastAPI, ikke 413 fra Nginx
+curl -s -o /dev/null -w "%{http_code}\n" -F category=CCTV -F latitude=55.676 -F longitude=12.568 \
+  -F device_uuid=00000000-0000-4000-8000-000000000000 -F photo=@/tmp/big.jpg https://nav.blitzen.dk/api/v1/points
+# Forventet: ikke 413
+```
+
+Se også spørgsmålet om EXIF under [Åbne beslutninger](#åbne-beslutninger).
+
+## Åbne beslutninger
+
+**EXIF på fotos (trin 1.7).** Appen kan enten
+1. sende originalen, så backenden laver 50 m-tjekket og fjerner EXIF (som briefen, **standard nu**), eller
+2. fjerne al metadata på telefonen før upload (mere privat, mindre upload, men backenden kan ikke længere
+   verificere fotoets position; appen viser stadig sit eget 50 m-tjek for brugeren).
+
+Skift i `PhotoStore.STRIP_EXIF_ON_DEVICE`. Ved valg 2 bør backenden ikke længere kræve EXIF for verificering.
+
 ---
 
 ## Ændringslog
@@ -162,3 +196,4 @@ curl -s -X POST https://nav.blitzen.dk/api/v1/route -H 'Content-Type: applicatio
 | 2026-12-06 | 1.4 | Ingen nye krav. Kortet bruger eksisterende `GET /points`, `POST /points/{id}/verify` (409 vises pænt) og `DELETE /points/my/{id}`. Kortfliser hentes fra OpenFreeMap, ikke fra backenden |
 | 2026-12-06 | 1.5 | Ingen nye krav. Nærhedsadvarsler henter punkter i en radius af ca. 5 km om brugeren via `GET /points` (højst hvert 5. minut, eller når brugeren har flyttet sig ca. 1,7 km) |
 | 2026-12-06 | 1.6 | Ruteplanlægning og adressesøgning bygget. **B1 er nu påkrævet** for adressesøgning (uden den viser appen en forklaring og tilbyder kort/koordinater/favoritter). Ny **B8**: appen sender `language` med rutekaldet |
+| 2026-12-06 | 1.7 | Indberetning bygget mod eksisterende `POST /points` (multipart). Ny **B9** (uploadgrænse i NPM) og åben beslutning om EXIF |

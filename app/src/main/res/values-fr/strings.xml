@@ -75,7 +75,6 @@
     <string name="map_zoom_in">Zoomez pour voir les points de surveillance</string>
     <string name="map_location_needed">Autorisez l\'accès à la position pour vous voir sur la carte</string>
     <string name="map_waiting_for_location">En attente de la position GPS…</string>
-    <string name="map_coming_soon">Disponible dans une version ultérieure</string>
     <string name="point_ask">L\'équipement est-il toujours là ?</string>
     <string name="point_verify">Confirmer</string>
     <string name="point_dispute">Absent</string>
@@ -145,4 +144,31 @@
     <string name="time_hours_minutes">%1$d h %2$d min</string>
     <string name="distance_meters">%1$d m</string>
     <string name="distance_km">%1$s km</string>
+
+    <!-- Indberetning (1.7) -->
+    <string name="report_title">Signaler un équipement</string>
+    <string name="report_location_hint">Déplacez la carte pour placer la croix exactement sur l\'équipement. Les points existants sont affichés pour voir s\'il est déjà signalé.</string>
+    <string name="report_category">Type d\'équipement</string>
+    <string name="report_choose_category">Choisissez le type d\'équipement.</string>
+    <string name="report_direction">Direction (facultatif)</string>
+    <string name="report_direction_toggle">L\'équipement est orienté dans une direction précise</string>
+    <string name="report_use_compass">Utiliser la boussole</string>
+    <string name="report_compass_hint">Orientez le dos du téléphone comme l\'équipement et appuyez sur Utiliser la boussole, ou réglez la direction avec le curseur.</string>
+    <string name="report_compass_failed">Impossible de lire la boussole. Réglez la direction avec le curseur.</string>
+    <string name="report_comment">Commentaire (facultatif)</string>
+    <string name="report_comment_hint">Ex. fixé au lampadaire près du carrefour</string>
+    <string name="report_photo">Photo (facultatif)</string>
+    <string name="report_take_photo">Prendre une photo</string>
+    <string name="report_pick_photo">Depuis la galerie</string>
+    <string name="report_photo_hint">Une photo prise sur place avec la localisation activée dans l\'appareil photo peut confirmer rapidement le point.</string>
+    <string name="report_remove_photo">Retirer la photo</string>
+    <string name="report_photo_within">La photo a été prise à %1$d m du point et peut le confirmer.</string>
+    <string name="report_photo_too_far">La photo a été prise à %1$d m du point (plus de 50 m) et ne peut pas le confirmer. Elle peut quand même être envoyée.</string>
+    <string name="report_photo_no_gps">La photo ne contient pas de données de localisation et ne peut pas confirmer le point automatiquement. Elle peut quand même être envoyée.</string>
+    <string name="report_exif_stripped_server">Les données de position et d\'appareil (EXIF) sont supprimées de la photo sur notre serveur avant l\'enregistrement.</string>
+    <string name="report_exif_stripped_device">Les données de position et d\'appareil (EXIF) sont supprimées sur votre téléphone avant l\'envoi de la photo.</string>
+    <string name="report_photo_failed">Impossible de lire la photo.</string>
+    <string name="report_submit">Envoyer le signalement</string>
+    <string name="report_rejected">Le serveur a refusé le signalement.</string>
+    <string name="report_thanks">Merci ! Votre signalement a été envoyé et attend une confirmation.</string>
 </resources>

@@ -79,7 +79,6 @@
     <string name="map_zoom_in">Zoom in to see surveillance points</string>
     <string name="map_location_needed">Allow location access to see yourself on the map</string>
     <string name="map_waiting_for_location">Waiting for GPS position…</string>
-    <string name="map_coming_soon">Coming in a later version</string>
     <string name="point_ask">Is the equipment still there?</string>
     <string name="point_verify">Confirm</string>
     <string name="point_dispute">Not there</string>
@@ -149,4 +148,31 @@
     <string name="time_hours_minutes">%1$d h %2$d min</string>
     <string name="distance_meters">%1$d m</string>
     <string name="distance_km">%1$s km</string>
+
+    <!-- Indberetning (1.7) -->
+    <string name="report_title">Report equipment</string>
+    <string name="report_location_hint">Move the map so the cross is exactly on the equipment. Existing points are shown, so you can see whether it is already reported.</string>
+    <string name="report_category">Type of equipment</string>
+    <string name="report_choose_category">Choose the type of equipment.</string>
+    <string name="report_direction">Direction (optional)</string>
+    <string name="report_direction_toggle">The equipment points in a specific direction</string>
+    <string name="report_use_compass">Use compass</string>
+    <string name="report_compass_hint">Point the back of the phone the same way as the equipment and tap Use compass, or set the direction with the slider.</string>
+    <string name="report_compass_failed">Could not read the compass. Set the direction with the slider.</string>
+    <string name="report_comment">Comment (optional)</string>
+    <string name="report_comment_hint">E.g. mounted on the lamp post by the crossing</string>
+    <string name="report_photo">Photo (optional)</string>
+    <string name="report_take_photo">Take photo</string>
+    <string name="report_pick_photo">From gallery</string>
+    <string name="report_photo_hint">A photo taken on the spot with location enabled in the camera can confirm the point quickly.</string>
+    <string name="report_remove_photo">Remove photo</string>
+    <string name="report_photo_within">The photo was taken %1$d m from the point and can confirm it.</string>
+    <string name="report_photo_too_far">The photo was taken %1$d m from the point (more than 50 m), so it cannot confirm it. It can still be sent.</string>
+    <string name="report_photo_no_gps">The photo has no location data, so it cannot confirm the point automatically. It can still be sent.</string>
+    <string name="report_exif_stripped_server">Location and camera data (EXIF) are removed from the photo on our server before it is stored.</string>
+    <string name="report_exif_stripped_device">Location and camera data (EXIF) are removed on your phone before the photo is sent.</string>
+    <string name="report_photo_failed">Could not read the photo.</string>
+    <string name="report_submit">Send report</string>
+    <string name="report_rejected">The server rejected the report.</string>
+    <string name="report_thanks">Thanks! Your report has been sent and awaits confirmation.</string>
 </resources>
